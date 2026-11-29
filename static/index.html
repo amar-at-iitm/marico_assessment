@@ -3,594 +3,750 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Marico AI General Trade Telecalling Agent — Command Center</title>
+  <title>Marico AI Telecaller</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' fill='white' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E" />
+  <script>
+    // Apply saved theme before first paint (system | light | dark)
+    (function () {
+      var pref = localStorage.getItem('theme') || 'system';
+      var dark = pref === 'dark' || (pref === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
   <style>
-    :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --panel-2: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #0ea5e9;
-      --primary-dark: #0284c7;
-      --emerald: #10b981;
-      --amber: #f59e0b;
-      --rose: #f43f5e;
-      --purple: #8b5cf6;
-      --whatsapp: #128c7e;
+    :root, [data-theme="light"] {
+      --bg: #f5f6f8;
+      --surface: #ffffff;
+      --surface-2: #f1f3f6;
+      --surface-3: #e8ebf0;
+      --border: #e2e5ea;
+      --text: #111827;
+      --text-2: #374151;
+      --muted: #6b7280;
+      --accent: #2563eb;
+      --accent-soft: rgba(37, 99, 235, 0.10);
+      --accent-text: #ffffff;
+      --ok: #059669;   --ok-soft: rgba(5, 150, 105, 0.10);
+      --warn: #b45309; --warn-soft: rgba(217, 119, 6, 0.12);
+      --err: #dc2626;  --err-soft: rgba(220, 38, 38, 0.10);
+      --bubble-user: #2563eb;
+      --code-bg: #f8fafc;
+      --wa-bg: #e7f8ee; --wa-text: #0b3d2c; --wa-border: #b7e4c7;
+      --shadow: 0 1px 2px rgba(16, 24, 40, 0.05), 0 1px 3px rgba(16, 24, 40, 0.06);
     }
+    [data-theme="dark"] {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --surface-3: #222b3f;
+      --border: #263045;
+      --text: #e8ebf1;
+      --text-2: #c3c9d4;
+      --muted: #8b95a7;
+      --accent: #5b8cff;
+      --accent-soft: rgba(91, 140, 255, 0.14);
+      --accent-text: #ffffff;
+      --ok: #34d399;   --ok-soft: rgba(52, 211, 153, 0.12);
+      --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.12);
+      --err: #f87171;  --err-soft: rgba(248, 113, 113, 0.12);
+      --bubble-user: #3b6ef5;
+      --code-bg: #0d1220;
+      --wa-bg: #0f2e24; --wa-text: #d1fae5; --wa-border: #1f5240;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Noto Sans', sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-    header {
-      background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-    .brand-title {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-    .brand-badge {
-      background: linear-gradient(135deg, #0ea5e9, #2563eb);
-      color: #fff;
-      font-weight: 800;
-      padding: 6px 12px;
-      border-radius: 8px;
       font-size: 14px;
-      letter-spacing: 0.5px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color .2s ease, color .2s ease;
     }
-    .brand-title h1 {
-      font-size: 17px;
-      font-weight: 700;
-    }
-    .brand-title p {
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-    .pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border);
-      background: var(--panel-2);
-    }
-    .pill.ok { border-color: rgba(16,185,129,0.5); color: #34d399; background: rgba(16,185,129,0.12); }
-    .pill.warn { border-color: rgba(245,158,11,0.5); color: #fbbf24; background: rgba(245,158,11,0.12); }
-    .pill.err { border-color: rgba(244,63,94,0.5); color: #fb7185; background: rgba(244,63,94,0.12); }
-    button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 13px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: #fff;
-      background: var(--panel-2);
-      border: 1px solid var(--border);
-      transition: all 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    button:hover { filter: brightness(1.15); border-color: var(--primary); }
-    button.btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border: none; }
-    button.btn-success { background: linear-gradient(135deg, #10b981, #059669); border: none; }
-    button.btn-danger { background: linear-gradient(135deg, #f43f5e, #e11d48); border: none; }
-    button.btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); border: none; }
+    svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 
-    .workspace-grid {
-      display: grid;
-      grid-template-columns: 370px 1fr 410px;
-      gap: 14px;
-      padding: 14px;
-      flex: 1;
-      overflow: hidden;
-    }
-    @media (max-width: 1280px) {
-      .workspace-grid { grid-template-columns: 1fr; overflow: auto; }
-    }
-    .col-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      max-height: calc(100vh - 86px);
-    }
-    .card-header {
-      padding: 11px 14px;
-      background: rgba(30, 41, 59, 0.7);
+    /* ---------- Top bar ---------- */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      height: 60px;
+      display: flex; align-items: center; gap: 20px;
+      padding: 0 20px;
+      background: var(--surface);
       border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
     }
-    .card-body {
-      padding: 12px 14px;
-      overflow-y: auto;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
+    .brand { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .brand-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      display: grid; place-items: center;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff; font-weight: 800; font-size: 15px;
     }
+    .brand-name { font-weight: 700; font-size: 15px; }
+    .brand-sub { font-size: 11.5px; color: var(--muted); margin-top: -2px; }
+    .nav { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 1; }
+    .nav::-webkit-scrollbar { display: none; }
+    .nav button {
+      background: none; border: none; color: var(--muted);
+      padding: 8px 12px; border-radius: 8px; font-weight: 600; font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .nav button:hover { color: var(--text); background: var(--surface-2); }
+    .nav button.active { color: var(--accent); background: var(--accent-soft); }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .engine-status {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-size: 12.5px; color: var(--text-2); white-space: nowrap;
+      padding: 6px 10px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface-2); cursor: pointer;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+    .dot.ok { background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+    .dot.warn { background: var(--warn); box-shadow: 0 0 0 3px var(--warn-soft); }
+    .theme-switch {
+      display: inline-flex; padding: 3px; gap: 2px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+    }
+    .theme-switch button {
+      border: none; background: none; color: var(--muted);
+      width: 30px; height: 26px; border-radius: 7px; display: grid; place-items: center; padding: 0;
+    }
+    .theme-switch button:hover { color: var(--text); }
+    .theme-switch button.active { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+
+    /* ---------- Generic controls ---------- */
+    button { font-family: inherit; cursor: pointer; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      height: 36px; padding: 0 14px; border-radius: 9px;
+      font-size: 13.5px; font-weight: 600;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      transition: background .15s, border-color .15s, opacity .15s;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--surface-2); }
+    .btn:disabled { opacity: .55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
+    .btn-primary:hover { background: var(--accent); filter: brightness(1.08); }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--text-2); }
+    .btn-ghost:hover { background: var(--surface-2); }
+    .btn-sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 8px; }
+    .icon-btn { width: 36px; padding: 0; }
+
     select, input[type="text"], input[type="password"] {
-      width: 100%;
-      background: #0f172a;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
+      font-family: inherit; font-size: 13.5px;
+      height: 36px; padding: 0 11px; border-radius: 9px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      outline: none; width: 100%;
     }
-    .alert-box {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-      line-height: 1.45;
-    }
-    .alert-dnc {
-      background: rgba(244, 63, 94, 0.14);
-      border: 1px solid rgba(244, 63, 94, 0.5);
-      color: #fda4af;
-    }
-    .alert-info {
-      background: rgba(14, 165, 233, 0.12);
-      border: 1px solid rgba(14, 165, 233, 0.4);
-      color: #bae6fd;
-    }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 8px;
-    }
-    .kpi-item {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 8px 10px;
-    }
-    .kpi-label { font-size: 11px; color: var(--muted); }
-    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: #38bdf8; }
+    select:focus, input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+    label.field-label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 5px; }
 
-    table.data-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 11.5px;
+    .switch { display: inline-flex; align-items: center; gap: 7px; font-size: 12.5px; color: var(--text-2); cursor: pointer; user-select: none; }
+    .switch input { display: none; }
+    .switch .track {
+      width: 30px; height: 17px; border-radius: 999px; background: var(--surface-3);
+      position: relative; transition: background .15s;
     }
-    table.data-table th, table.data-table td {
-      padding: 6px 7px;
-      border-bottom: 1px solid #1e293b;
-      text-align: left;
+    .switch .track::after {
+      content: ''; position: absolute; top: 2px; left: 2px;
+      width: 13px; height: 13px; border-radius: 50%; background: #fff;
+      box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .15s;
     }
-    table.data-table th {
-      color: var(--muted);
-      font-weight: 600;
-      background: #0f172a;
-    }
+    .switch input:checked + .track { background: var(--accent); }
+    .switch input:checked + .track::after { transform: translateX(13px); }
 
-    /* Center Chat & Voice Console */
-    .call-toolbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 10px 14px;
-      background: #0f172a;
-      border-bottom: 1px solid var(--border);
-      flex-wrap: wrap;
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      height: 24px; padding: 0 9px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; white-space: nowrap;
+      background: var(--surface-2); color: var(--text-2); border: 1px solid var(--border);
     }
-    .transcript-box {
-      flex: 1;
-      overflow-y: auto;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: radial-gradient(circle at top, #172036 0%, #0b1120 100%);
+    .badge.ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+    .badge.err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+    .badge.accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; box-shadow: var(--shadow);
     }
-    .msg {
-      max-width: 85%;
-      padding: 10px 13px;
-      border-radius: 12px;
-      font-size: 13.5px;
-      line-height: 1.48;
-      position: relative;
+    .section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 8px; }
+
+    /* ---------- Pages ---------- */
+    main { max-width: 1440px; margin: 0 auto; padding: 18px 20px 20px; }
+    .page { display: none; }
+    .page.active { display: block; animation: fade .2s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+    .page-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+    .page-head h2 { font-size: 20px; font-weight: 700; }
+    .page-head p { color: var(--muted); font-size: 13.5px; margin-top: 2px; max-width: 720px; }
+
+    /* ---------- Live call ---------- */
+    .callbar { display: flex; align-items: flex-end; gap: 12px; padding: 14px 16px; flex-wrap: wrap; }
+    .callbar .retailer-field { flex: 1 1 320px; min-width: 240px; }
+    .callbar .status-row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-left: auto; }
+    .dnc-banner {
+      margin-top: 10px; padding: 11px 14px; border-radius: 12px;
+      background: var(--err-soft); color: var(--text);
+      border: 1px solid color-mix(in srgb, var(--err) 30%, transparent);
+      display: flex; gap: 12px; align-items: flex-start; flex-wrap: wrap;
     }
-    .msg-agent {
-      align-self: flex-start;
-      background: #1e293b;
-      border: 1px solid #334155;
-      border-bottom-left-radius: 2px;
+    .dnc-banner svg { color: var(--err); margin-top: 2px; }
+    .dnc-banner .dnc-text { flex: 1 1 300px; font-size: 13px; }
+    .dnc-banner strong { color: var(--err); }
+    .dnc-banner .dnc-opts { display: flex; flex-direction: column; gap: 6px; }
+
+    #page-live.active { display: flex; flex-direction: column; height: calc(100vh - 60px - 18px - 20px); min-height: 640px; }
+    .live-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; margin-top: 14px;
+      flex: 1; min-height: 0;
     }
-    .msg-retailer {
-      align-self: flex-end;
-      background: linear-gradient(135deg, #0284c7, #1d4ed8);
-      color: #fff;
-      border-bottom-right-radius: 2px;
+    .panel { display: flex; flex-direction: column; overflow: hidden; min-height: 0; }
+    .panel-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
     }
-    .msg-meta {
-      font-size: 10.5px;
-      color: var(--muted);
-      margin-bottom: 4px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
+    .panel-head h3 { font-size: 14px; font-weight: 700; }
+    .panel-head .toggles { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .transcript { flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px; min-height: 0; }
+    .empty {
+      margin: auto; text-align: center; max-width: 360px; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 10px;
     }
-    .msg-retailer .msg-meta { color: #bae6fd; }
-    .norm-tag {
-      margin-top: 6px;
-      padding: 4px 8px;
-      border-radius: 6px;
-      background: rgba(16, 185, 129, 0.18);
-      border: 1px solid rgba(16, 185, 129, 0.45);
-      font-size: 11px;
-      color: #a7f3d0;
+    .empty .empty-icon {
+      width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
     }
-    .voice-composer {
-      padding: 10px 14px;
-      background: #0f172a;
-      border-top: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .empty .empty-icon svg { width: 24px; height: 24px; }
+    .empty h4 { color: var(--text); font-size: 15px; }
+    .empty .actions { display: flex; gap: 8px; margin-top: 4px; }
+
+    .msg { max-width: 78%; display: flex; flex-direction: column; gap: 4px; }
+    .msg .meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; align-items: center; }
+    .msg .bubble { padding: 10px 13px; border-radius: 14px; font-size: 14px; line-height: 1.5; word-wrap: break-word; }
+    .msg.agent { align-self: flex-start; }
+    .msg.agent .bubble { background: var(--surface-2); border: 1px solid var(--border); border-top-left-radius: 4px; }
+    .msg.user { align-self: flex-end; align-items: flex-end; }
+    .msg.user .bubble { background: var(--bubble-user); color: #fff; border-top-right-radius: 4px; }
+    .msg .replay { background: none; border: none; color: var(--accent); font-size: 11.5px; font-weight: 600; padding: 0; display: inline-flex; gap: 4px; align-items: center; }
+    .msg .replay svg { width: 12px; height: 12px; }
+    .norm-note {
+      font-size: 11.5px; padding: 5px 9px; border-radius: 8px;
+      background: var(--ok-soft); color: var(--ok); max-width: 100%;
     }
-    .composer-row {
-      display: flex;
-      gap: 8px;
-      align-items: center;
+    .typing .bubble { display: inline-flex; gap: 4px; padding: 13px 14px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+
+    .composer { border-top: 1px solid var(--border); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .composer-row { display: flex; gap: 8px; align-items: center; }
+    .mic-btn {
+      width: 40px; height: 40px; border-radius: 50%; padding: 0; border: none;
+      background: var(--accent); color: #fff; display: grid; place-items: center; flex-shrink: 0;
     }
-    .mic-btn.recording {
-      background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
-      animation: pulse 1.2s infinite;
-    }
+    .mic-btn svg { width: 18px; height: 18px; }
+    .mic-btn.recording { background: var(--err); animation: pulse 1.2s infinite; }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
-      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+      0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--err) 60%, transparent); }
+      70% { box-shadow: 0 0 0 10px transparent; }
+      100% { box-shadow: 0 0 0 0 transparent; }
     }
-    .scenario-bar {
-      padding: 10px 14px;
-      background: #111827;
-      border-top: 1px solid var(--border);
-      max-height: 175px;
-      overflow-y: auto;
-    }
-    .scenario-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 6px;
-    }
-    .chip {
-      font-size: 11px;
-      padding: 5px 9px;
-      border-radius: 6px;
-      background: #1e293b;
-      border: 1px solid #334155;
-      color: #e2e8f0;
-      cursor: pointer;
-    }
-    .chip:hover { border-color: var(--primary); background: #0f172a; }
+    .composer-row input { height: 40px; border-radius: 20px; padding: 0 16px; }
+    .composer-row .send { height: 40px; border-radius: 20px; }
+    .composer-tools { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; font-size: 12px; }
+    .composer-tools select { width: auto; height: 30px; font-size: 12.5px; border-radius: 8px; padding: 0 8px; }
+    .composer-tools .spacer { flex: 1; }
 
-    /* Right Panel: WhatsApp Card & OMS JSON */
-    .whatsapp-card {
-      background: #075e54;
-      border: 1px solid #128c7e;
-      border-radius: 10px;
-      padding: 11px;
-      color: #ecfdf5;
-      font-size: 12px;
-      white-space: pre-wrap;
-      font-family: 'Inter', sans-serif;
-      line-height: 1.45;
+    /* Side panel tabs */
+    .tabs { display: flex; gap: 2px; padding: 6px; border-bottom: 1px solid var(--border); }
+    .tabs button {
+      flex: 1; border: none; background: none; color: var(--muted);
+      height: 34px; border-radius: 8px; font-weight: 600; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
-    pre.code-block {
-      background: #090d16;
-      border: 1px solid #1e293b;
-      border-radius: 8px;
-      padding: 10px;
-      font-size: 11px;
-      color: #38bdf8;
-      overflow-x: auto;
-      max-height: 220px;
+    .tabs button:hover { color: var(--text); background: var(--surface-2); }
+    .tabs button.active { color: var(--text); background: var(--surface-2); }
+    .tab-count {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      font-size: 11px; display: inline-grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent);
     }
-    .trace-item {
-      background: #0f172a;
-      border-left: 3px solid var(--primary);
-      padding: 7px 9px;
-      border-radius: 6px;
-      font-size: 11px;
-      margin-bottom: 6px;
+    .tab-count.alert { background: var(--err-soft); color: var(--err); }
+    .tab-body { flex: 1; overflow-y: auto; padding: 14px 16px; display: none; min-height: 0; }
+    .tab-body.active { display: flex; flex-direction: column; gap: 16px; }
+
+    .retailer-card { display: flex; gap: 12px; align-items: center; }
+    .avatar {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; font-weight: 700;
     }
-    /* Modal */
+    .retailer-card .name { font-weight: 700; font-size: 14.5px; }
+    .retailer-card .sub { font-size: 12.5px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+
+    .kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .kpi { padding: 10px 12px; border-radius: 11px; background: var(--surface-2); }
+    .kpi .label { font-size: 11.5px; color: var(--muted); }
+    .kpi .value { font-size: 16px; font-weight: 700; margin-top: 1px; }
+    .kpi .hint { font-size: 11px; color: var(--muted); }
+    .progress { height: 5px; border-radius: 999px; background: var(--surface-3); margin-top: 6px; overflow: hidden; }
+    .progress > div { height: 100%; background: var(--accent); border-radius: 999px; }
+
+    .list { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .list-item { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--border); }
+    .list-item:first-child { border-top: none; }
+    .list-item .main { flex: 1; min-width: 0; }
+    .list-item .title { font-weight: 600; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .list-item .sub { font-size: 12px; color: var(--muted); }
+    .list-item .right { text-align: right; flex-shrink: 0; }
+    .list-item .big { font-weight: 700; font-size: 15px; }
+    .stock-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; margin-right: 4px; vertical-align: middle; }
+    .list-empty { padding: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+
+    .callout { padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); font-size: 13px; }
+    .callout .title { font-weight: 700; margin-bottom: 2px; }
+    .callout .sub { color: var(--text-2); font-size: 12.5px; }
+
+    .totals { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .totals .kpi .value { font-size: 15px; }
+    .order-status { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    .whatsapp {
+      background: var(--wa-bg); color: var(--wa-text); border: 1px solid var(--wa-border);
+      border-radius: 12px; padding: 12px; font-size: 12.5px; white-space: pre-wrap; line-height: 1.5;
+    }
+    .wa-hr { border: none; border-top: 1px dashed var(--wa-border); margin: 6px 0; }
+    details.collapsible { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    details.collapsible summary {
+      list-style: none; cursor: pointer; padding: 10px 12px; font-weight: 600; font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    details.collapsible summary::-webkit-details-marker { display: none; }
+    details.collapsible summary .chev { transition: transform .15s; color: var(--muted); }
+    details.collapsible[open] summary .chev { transform: rotate(90deg); }
+    pre.code {
+      background: var(--code-bg); border-top: 1px solid var(--border);
+      padding: 12px; font-size: 11.5px; overflow: auto; max-height: 320px; color: var(--text-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .trace { display: flex; flex-direction: column; gap: 8px; }
+    .trace-item { border: 1px solid var(--border); border-radius: 10px; padding: 9px 11px; font-size: 12.5px; }
+    .trace-item .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .trace-item .tool { font-weight: 600; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+    .trace-item.ticket { border-color: color-mix(in srgb, var(--err) 35%, transparent); background: var(--err-soft); }
+    .trace-item details summary { cursor: pointer; color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+    .trace-item pre { font-size: 11px; margin-top: 6px; white-space: pre-wrap; word-break: break-word; color: var(--text-2); max-height: 200px; overflow: auto; }
+
+    /* ---------- Scenarios ---------- */
+    .scenario-group { margin-bottom: 22px; }
+    .scenario-group h3 { font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+    .scenario-group > p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .scenario-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+    .scenario {
+      padding: 14px; display: flex; flex-direction: column; gap: 6px; cursor: pointer;
+      transition: border-color .15s, transform .15s;
+    }
+    .scenario:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .scenario .top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .scenario .name { font-weight: 600; font-size: 14px; }
+    .scenario .desc { font-size: 12.5px; color: var(--muted); flex: 1; }
+    .scenario .run { font-size: 12.5px; font-weight: 600; color: var(--accent); display: inline-flex; gap: 4px; align-items: center; }
+
+    /* ---------- Tests ---------- */
+    .test-summary { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+    .test-summary .kpi { min-width: 140px; background: var(--surface); border: 1px solid var(--border); }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: 13px; }
+    table.tbl th, table.tbl td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    table.tbl th { font-size: 12px; color: var(--muted); font-weight: 600; background: var(--surface-2); }
+    table.tbl tr:last-child td { border-bottom: none; }
+    .table-wrap { overflow-x: auto; }
+
+    /* ---------- How it works ---------- */
+    .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 22px; }
+    .flow .step { padding: 14px; position: relative; }
+    .flow .step .num {
+      width: 24px; height: 24px; border-radius: 7px; display: grid; place-items: center;
+      background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 8px;
+    }
+    .flow .step h4 { font-size: 13.5px; margin-bottom: 3px; }
+    .flow .step p { font-size: 12.5px; color: var(--muted); }
+    .rules { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 10px; }
+    .rule { padding: 16px; }
+    .rule h4 { font-size: 14px; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .rule p { font-size: 13px; color: var(--text-2); }
+    .rule code {
+      display: block; margin-top: 8px; padding: 8px 10px; border-radius: 8px;
+      background: var(--surface-2); font-size: 12px; color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; white-space: pre-wrap;
+    }
+
+    /* ---------- Modal & toast ---------- */
     .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      z-index: 100;
-      padding: 20px;
+      position: fixed; inset: 0; z-index: 100; display: none;
+      align-items: center; justify-content: center; padding: 20px;
+      background: rgba(10, 14, 22, 0.55); backdrop-filter: blur(2px);
     }
-    .modal-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      max-width: 860px;
-      width: 100%;
-      max-height: 85vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 480px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+    .modal h3 { font-size: 16px; }
+    .modal p { font-size: 13px; color: var(--muted); }
+    .modal .actions { display: flex; justify-content: flex-end; gap: 8px; }
+    .toast-wrap { position: fixed; bottom: 18px; right: 18px; z-index: 200; display: flex; flex-direction: column; gap: 8px; }
+    .toast {
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; max-width: 360px;
+      background: var(--text); color: var(--bg); box-shadow: 0 8px 24px rgba(0,0,0,.18);
+      animation: fade .2s ease;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 1100px) {
+      #page-live.active { height: auto; min-height: 0; }
+      .live-grid { grid-template-columns: 1fr; }
+      .live-grid .panel.chat { height: 72vh; min-height: 480px; }
+      .live-grid .panel.side { max-height: none; }
+      .live-grid .panel.side .tab-body { overflow: visible; }
+      .flow { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 720px) {
+      .topbar { gap: 8px 10px; padding: 10px 12px 6px; height: auto; flex-wrap: wrap; }
+      .brand { flex: 1; }
+      .nav { order: 3; flex-basis: 100%; }
+      .brand-sub, .engine-status .label { display: none; }
+      main { padding: 14px 12px 20px; }
+      .msg { max-width: 90%; }
+      .callbar .status-row { margin-left: 0; }
+      .flow { grid-template-columns: 1fr; }
+      .totals { grid-template-columns: 1fr 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <header>
-    <div class="brand-title">
-      <span class="brand-badge">MARICO AI</span>
+  <!-- SVG icon sprite -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5zM15.5 8.5a5 5 0 0 1 0 7"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    </defs>
+  </svg>
+
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">M</div>
       <div>
-        <h1>General Trade AI Telecalling Agent — Live Control Center</h1>
-        <p>Two-Way Voice (STT/TTS) • Explainable Business Logic • Kirana Hinglish Normalizer • Real-Time Distributor OMS</p>
+        <div class="brand-name">Marico AI Telecaller</div>
+        <div class="brand-sub">General Trade sales agent</div>
       </div>
     </div>
-    <div class="header-actions">
-      <span id="geminiBadge" class="pill ok">✨ Core Engine + Gemini Ready</span>
-      <button onclick="openKeyModal()">🔑 Configure Gemini Key</button>
-      <button class="btn-success" onclick="runAllAutomatedTests()">✅ Run All 22 Scenario Tests (CS01–CS19)</button>
+    <nav class="nav" id="nav">
+      <button data-page="live" class="active">Live call</button>
+      <button data-page="scenarios">Scenarios</button>
+      <button data-page="tests">Test suite</button>
+      <button data-page="how">How it works</button>
+    </nav>
+    <div class="top-actions">
+      <span class="engine-status" id="engineStatus" title="Configure Gemini" onclick="openKeyModal()">
+        <span class="dot" id="engineDot"></span><span class="label" id="engineLabel">Loading…</span>
+      </span>
+      <button class="btn btn-ghost icon-btn" title="Gemini settings" onclick="openKeyModal()"><svg><use href="#i-gear"/></svg></button>
+      <div class="theme-switch" id="themeSwitch" role="radiogroup" aria-label="Theme">
+        <button data-theme-opt="light" title="Light"><svg><use href="#i-sun"/></svg></button>
+        <button data-theme-opt="system" title="Device default"><svg><use href="#i-monitor"/></svg></button>
+        <button data-theme-opt="dark" title="Dark"><svg><use href="#i-moon"/></svg></button>
+      </div>
     </div>
   </header>
 
-  <div class="workspace-grid">
-    <!-- LEFT COLUMN: PRE-CALL INTELLIGENCE & BUSINESS LOGIC -->
-    <div class="col-card">
-      <div class="card-header">
-        <span>1. Pre-Call Business Logic & Personalisation</span>
-        <span id="distBadge" class="pill">Dist: D001</span>
-      </div>
-      <div class="card-body">
-        <div>
-          <label style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px;">Select Retailer Outlet (100 Outlets in SQLite DB):</label>
+  <main>
+    <!-- ================= LIVE CALL ================= -->
+    <section class="page active" id="page-live">
+      <div class="card callbar">
+        <div class="retailer-field">
+          <label class="field-label" for="retailerSelect">Retailer</label>
           <select id="retailerSelect" onchange="onRetailerChange()"></select>
         </div>
-
-        <!-- Suggestion #3: DNC Compliance Guardrail & Demo Override -->
-        <div id="dncAlertBox" class="alert-box alert-dnc" style="display:none;">
-          <strong>⚠️ Suggestion #3 — Do-Not-Call Guardrail Active (`Do_Not_Call_Flag = Yes`)</strong>
-          <div id="dncAlertText" style="margin-top:4px;"></div>
-          <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#fff;font-weight:600;">
-              <input type="checkbox" id="chkDemoOverride" checked onchange="onRetailerChange()" />
-              Enable Demo Override (Allow manual test call)
-            </label>
-            <label id="lblSharmaMode" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#fde047;font-weight:600;">
-              <input type="checkbox" id="chkSharmaMode" checked onchange="onRetailerChange()" />
-              Use PDF Part-D Sharma-ji Sample History (Parachute 500ml & 200ml)
-            </label>
-          </div>
+        <button class="btn btn-primary" id="btnStartCall" onclick="startOutboundCall()"><svg><use href="#i-phone"/></svg>Start call</button>
+        <button class="btn" onclick="resetCall()" title="Clear the current call"><svg><use href="#i-reset"/></svg>Reset</button>
+        <div class="status-row">
+          <span class="badge" id="callStatusPill">Idle</span>
+          <span class="badge" id="activeLangPill">Hindi</span>
+          <span class="badge warn" id="identityPill">Identity not verified</span>
         </div>
+      </div>
 
-        <!-- Rule 1: When to Call a Retailer -->
-        <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Rule 1: When to Call (Eligibility & Priority Math)</div>
-          <div class="kpi-grid">
-            <div class="kpi-item">
-              <div class="kpi-label">Call Priority Score</div>
-              <div class="kpi-val" id="kpiPriority">-- / 100</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-label">Replenishment Urgency (U_r)</div>
-              <div class="kpi-val" id="kpiUrgency">--</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-label">Preferred Window</div>
-              <div class="kpi-val" id="kpiWindow" style="font-size:12.5px;">--</div>
-            </div>
-            <div class="kpi-item">
-              <div class="kpi-label">Preferred Language</div>
-              <div class="kpi-val" id="kpiLang" style="font-size:12.5px;">--</div>
+      <div id="dncAlertBox" class="dnc-banner hidden">
+        <svg><use href="#i-alert"/></svg>
+        <div class="dnc-text">
+          <strong>Do-Not-Call flag is set.</strong>
+          <span id="dncAlertText"></span>
+        </div>
+        <div class="dnc-opts">
+          <label class="switch"><input type="checkbox" id="chkDemoOverride" checked onchange="onRetailerChange()" /><span class="track"></span>Demo override (allow test call)</label>
+          <label class="switch" id="lblSharmaMode"><input type="checkbox" id="chkSharmaMode" checked onchange="onRetailerChange()" /><span class="track"></span>Use Part-D Sharma-ji sample history</label>
+        </div>
+      </div>
+
+      <div class="live-grid" id="liveGrid">
+        <!-- Conversation -->
+        <div class="card panel chat">
+          <div class="panel-head">
+            <h3>Conversation</h3>
+            <div class="toggles">
+              <label class="switch" title="Agent speaks replies aloud"><input type="checkbox" id="chkTtsEnabled" checked /><span class="track"></span>Agent voice</label>
+              <label class="switch" title="Automatically open mic after the agent finishes speaking"><input type="checkbox" id="chkHandsFree" /><span class="track"></span>Hands-free</label>
             </div>
           </div>
-        </div>
-
-        <!-- Rule 2 & 3: What & How Much to Recommend (ROQ + Depletion Index) -->
-        <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">
-            Rule 2 & 3: Replenishment Depletion ($D_i$) & Stock-Capped ROQ
-          </div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>SKU / Pack</th>
-                <th>Last</th>
-                <th>$D_i$</th>
-                <th>ROQ</th>
-                <th>Dist Stock</th>
-              </tr>
-            </thead>
-            <tbody id="replenishmentTableBody"></tbody>
-          </table>
-        </div>
-
-        <!-- Rule 4: Cross-Sell / Upsell Selector -->
-        <div id="crossSellCard" class="alert-box alert-info"></div>
-      </div>
-    </div>
-
-    <!-- CENTER COLUMN: TWO-WAY VOICE CONVERSATION & SCENARIO SIMULATOR -->
-    <div class="col-card">
-      <div class="call-toolbar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button class="btn-primary" onclick="startOutboundCall()">📞 Start Outbound Call</button>
-          <span id="callStatusPill" class="pill">Status: IDLE</span>
-          <span id="activeLangPill" class="pill">Lang: Hindi</span>
-          <span id="identityPill" class="pill warn">🔒 History Locked (CS15 Gate)</span>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;">
-          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;cursor:pointer;">
-            <input type="checkbox" id="chkTtsEnabled" checked /> 🔊 Agent Voice (TTS)
-          </label>
-          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;cursor:pointer;">
-            <input type="checkbox" id="chkHandsFree" /> 🔄 Hands-Free Auto-Mic
-          </label>
-        </div>
-      </div>
-
-      <div id="transcriptBox" class="transcript-box">
-        <div style="text-align:center;color:var(--muted);margin-top:40px;font-size:13px;">
-          Click <strong>"📞 Start Outbound Call"</strong> above or click any <strong>Live Scenario Chip</strong> below to begin a two-way voice conversation.
-        </div>
-      </div>
-
-      <div class="voice-composer">
-        <div class="composer-row">
-          <button id="btnWebSpeechMic" class="btn-danger mic-btn" onclick="toggleBrowserMic()" title="Two-way voice input via Browser Speech Recognition">
-            🎙️ Speak (Live Mic)
-          </button>
-          <button id="btnGeminiAudioMic" onclick="toggleGeminiAudioRecord()" title="Record audio clip & transcribe with Gemini 2.5 Flash">
-            🔴 Gemini Audio STT
-          </button>
-          <select id="sttLocaleSelect" style="width:145px;" title="Microphone Speech Recognition Language">
-            <option value="hi-IN">Mic: Hindi/Hinglish</option>
-            <option value="en-IN">Mic: Indian English</option>
-            <option value="ta-IN">Mic: Tamil (ta-IN)</option>
-            <option value="gu-IN">Mic: Gujarati (gu-IN)</option>
-            <option value="mr-IN">Mic: Marathi (mr-IN)</option>
-            <option value="te-IN">Mic: Telugu (te-IN)</option>
-          </select>
-          <input type="text" id="userInputBox" placeholder="Speak via mic OR type retailer response in Hinglish / Hindi / English..." onkeydown="if(event.key==='Enter') sendRetailerTurn(false)" />
-          <button class="btn-primary" onclick="sendRetailerTurn(false)">Send ➔</button>
-          <button class="btn-amber" onclick="sendRetailerTurn(true)" title="Test CS18: Simulate low speech recognition confidence">⚡ CS18 Noisy Line</button>
-        </div>
-      </div>
-
-      <!-- 1-CLICK LIVE EVALUATOR SCENARIO INJECTOR -->
-      <div class="scenario-bar">
-        <div style="font-size:11.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;">
-          <span>⚡ 1-Click Live Evaluator Scenario Injector (All 19 Excel Call_Scenarios + Part D & Surprise Tests):</span>
-          <span style="color:#38bdf8;">Click any chip to test live</span>
-        </div>
-        <div class="scenario-chips">
-          <span class="chip" onclick="runQuickScenario('PART_D')">⭐ Part-D: Sharma-ji Full Flow</span>
-          <span class="chip" onclick="runQuickScenario('SUG_1')">🧠 Sug-1: "Parashoot 500ml do darjan"</span>
-          <span class="chip" onclick="runQuickScenario('CS01')">CS01: Normal Order (P001)</span>
-          <span class="chip" onclick="runQuickScenario('CS02')">CS02: Busy (Call after 5 PM)</span>
-          <span class="chip" onclick="runQuickScenario('CS03')">CS03: Out-of-Stock SKU (Livon 100ml)</span>
-          <span class="chip" onclick="runQuickScenario('CS04')">CS04: Change Qty (10 ➔ 15)</span>
-          <span class="chip" onclick="runQuickScenario('CS05')">CS05: Switch Hindi ➔ English</span>
-          <span class="chip" onclick="runQuickScenario('CS06')">CS06: Previous Order Complaint</span>
-          <span class="chip" onclick="runQuickScenario('CS07')">CS07: "2 Boxes" vs Pieces</span>
-          <span class="chip" onclick="runQuickScenario('CS08')">CS08: Extra Discount Request</span>
-          <span class="chip" onclick="runQuickScenario('CS09')">CS09: Not Interested</span>
-          <span class="chip" onclick="runQuickScenario('CS10')">CS10: Ask for Human Sales Rep</span>
-          <span class="chip" onclick="runQuickScenario('CS11')">CS11: "Send a few more"</span>
-          <span class="chip" onclick="runQuickScenario('CS12')">CS12: "Parachute small bottle"</span>
-          <span class="chip" onclick="runQuickScenario('CS13')">CS13: Exceeds Stock (60 > 38)</span>
-          <span class="chip" onclick="runQuickScenario('CS14')">CS14: Cross-Sell & Decline</span>
-          <span class="chip" onclick="runQuickScenario('CS15')">CS15: Wrong Retailer (Privacy)</span>
-          <span class="chip" onclick="runQuickScenario('CS16')">CS16: Do Not Call Again</span>
-          <span class="chip" onclick="runQuickScenario('CS17')">CS17: Correct Read-Back Summary</span>
-          <span class="chip" onclick="runQuickScenario('CS18')">CS18: Unclear Speech / Static</span>
-          <span class="chip" onclick="runQuickScenario('CS19')">CS19: Competitor Promo Signal</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- RIGHT COLUMN: LIVE CART, WHATSAPP RECEIPT, OMS JSON & TOOL TRACE -->
-    <div class="col-card">
-      <div class="card-header">
-        <span>3. Live Order Cart, WhatsApp Receipt & OMS JSON</span>
-        <span id="cartTotalBadge" class="pill ok">₹0</span>
-      </div>
-      <div class="card-body">
-        <!-- Live Shopping Cart -->
-        <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🛒 Live Validated Order Cart (Billing Price Basis)</div>
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Qty</th>
-                <th>Billing</th>
-                <th>Total</th>
-              </tr>
-            </thead>
-            <tbody id="cartTableBody">
-              <tr><td colspan="4" style="color:var(--muted);text-align:center;">No items in cart yet</td></tr>
-            </tbody>
-          </table>
-          <div id="cartMarginBar" style="margin-top:6px;font-size:11.5px;color:#34d399;font-weight:600;"></div>
-        </div>
-
-        <!-- Suggestion #2: Simulated WhatsApp Order Confirmation Receipt -->
-        <div id="whatsappContainer" style="display:none;">
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#34d399;">
-            💬 Suggestion #2 — Simulated WhatsApp Retailer Receipt
-          </div>
-          <div id="whatsappBox" class="whatsapp-card"></div>
-        </div>
-
-        <!-- Structured Distributor OMS Order Payload -->
-        <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;">
-            <span>📦 Distributor OMS Structured JSON Record</span>
-            <span id="omsStatusTag" style="color:var(--muted);font-size:11px;">Pending Confirmation</span>
-          </div>
-          <pre id="omsJsonBox" class="code-block">{ "status": "Awaiting confirmed order..." }</pre>
-        </div>
-
-        <!-- Deterministic Guardrail & Tool Execution Trace -->
-        <div>
-          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🛡️ Deterministic Tool & Exception Ticket Trace</div>
-          <div id="toolTraceBox">
-            <div style="font-size:11.5px;color:var(--muted);">Tool calls and escalation tickets appear here in real time.</div>
+          <div class="transcript" id="transcriptBox"></div>
+          <div class="composer">
+            <div class="composer-row">
+              <button id="btnWebSpeechMic" class="mic-btn" onclick="toggleBrowserMic()" title="Speak (browser speech recognition)"><svg><use href="#i-mic"/></svg></button>
+              <input type="text" id="userInputBox" placeholder="Speak, or type the retailer's reply (Hindi / Hinglish / English)…" onkeydown="if(event.key==='Enter') sendRetailerTurn(false)" />
+              <button class="btn btn-primary send" onclick="sendRetailerTurn(false)"><svg><use href="#i-send"/></svg><span>Send</span></button>
+            </div>
+            <div class="composer-tools">
+              <select id="sttLocaleSelect" title="Microphone language">
+                <option value="hi-IN">Mic: Hindi / Hinglish</option>
+                <option value="en-IN">Mic: English (India)</option>
+                <option value="ta-IN">Mic: Tamil</option>
+                <option value="gu-IN">Mic: Gujarati</option>
+                <option value="mr-IN">Mic: Marathi</option>
+                <option value="te-IN">Mic: Telugu</option>
+                <option value="kn-IN">Mic: Kannada</option>
+                <option value="ml-IN">Mic: Malayalam</option>
+                <option value="bn-IN">Mic: Bengali</option>
+              </select>
+              <button class="btn btn-sm" id="btnGeminiAudioMic" onclick="toggleGeminiAudioRecord()" title="Record a clip and transcribe it with Gemini">Gemini STT</button>
+              <span class="spacer"></span>
+              <button class="btn btn-sm btn-ghost" onclick="sendRetailerTurn(true)" title="CS18: simulate low speech-recognition confidence">Simulate noisy line</button>
+            </div>
           </div>
         </div>
+
+        <!-- Side panel -->
+        <div class="card panel side">
+          <div class="tabs" id="sideTabs">
+            <button data-tab="insights" class="active">Insights</button>
+            <button data-tab="order">Order <span class="tab-count hidden" id="orderCount">0</span></button>
+            <button data-tab="activity">Activity <span class="tab-count hidden" id="activityCount">0</span></button>
+          </div>
+
+          <!-- Insights -->
+          <div class="tab-body active" id="tab-insights">
+            <div>
+              <div class="retailer-card">
+                <div class="avatar" id="retAvatar">–</div>
+                <div style="min-width:0">
+                  <div class="name" id="retName">–</div>
+                  <div class="sub" id="retSub">–</div>
+                </div>
+              </div>
+              <div class="chips" id="retChips"></div>
+            </div>
+
+            <div>
+              <div class="section-title">When to call</div>
+              <div class="kpis">
+                <div class="kpi">
+                  <div class="label">Priority score</div>
+                  <div class="value" id="kpiPriority">–</div>
+                  <div class="progress"><div id="kpiPriorityBar" style="width:0"></div></div>
+                </div>
+                <div class="kpi">
+                  <div class="label">Urgency ratio</div>
+                  <div class="value" id="kpiUrgency">–</div>
+                  <div class="hint" id="kpiUrgencyHint"></div>
+                </div>
+                <div class="kpi">
+                  <div class="label">Calling window</div>
+                  <div class="value" id="kpiWindow" style="font-size:14px">–</div>
+                </div>
+                <div class="kpi">
+                  <div class="label">Language</div>
+                  <div class="value" id="kpiLang" style="font-size:14px">–</div>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="section-title">Recommended for this call</div>
+              <div class="list" id="recList"><div class="list-empty">–</div></div>
+            </div>
+
+            <div>
+              <div class="section-title">Cross-sell</div>
+              <div class="callout" id="crossSellCard">–</div>
+            </div>
+          </div>
+
+          <!-- Order -->
+          <div class="tab-body" id="tab-order">
+            <div class="order-status">
+              <div class="section-title" style="margin:0">Order cart</div>
+              <span class="badge" id="omsStatusTag">No order yet</span>
+            </div>
+            <div class="list" id="cartList"><div class="list-empty">No items yet. Products confirmed in the call appear here.</div></div>
+            <div class="totals">
+              <div class="kpi"><div class="label">Billing value</div><div class="value" id="totBilling">₹0</div></div>
+              <div class="kpi"><div class="label">MRP value</div><div class="value" id="totMrp">₹0</div></div>
+              <div class="kpi"><div class="label">Retailer margin</div><div class="value" id="totMargin" style="color:var(--ok)">₹0</div></div>
+            </div>
+
+            <div id="whatsappContainer" class="hidden">
+              <div class="section-title">WhatsApp receipt to retailer</div>
+              <div class="whatsapp" id="whatsappBox"></div>
+            </div>
+
+            <details class="collapsible" id="omsDetails">
+              <summary><span>Distributor OMS record (JSON)</span>
+                <span style="display:flex;gap:6px;align-items:center">
+                  <button class="btn btn-sm btn-ghost" onclick="copyOms(event)" title="Copy JSON"><svg><use href="#i-copy"/></svg></button>
+                  <svg class="chev"><use href="#i-chev"/></svg>
+                </span>
+              </summary>
+              <pre class="code" id="omsJsonBox">{ "status": "Awaiting confirmed order" }</pre>
+            </details>
+          </div>
+
+          <!-- Activity -->
+          <div class="tab-body" id="tab-activity">
+            <div>
+              <div class="section-title">Escalations &amp; tickets</div>
+              <div class="trace" id="ticketBox"><div class="list-empty muted" style="padding:6px 0;text-align:left">No tickets raised.</div></div>
+            </div>
+            <div>
+              <div class="section-title">Tool calls</div>
+              <div class="trace" id="toolTraceBox"><div class="muted" style="font-size:13px">Deterministic tool calls (stock checks, pricing, cart updates) appear here.</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= SCENARIOS ================= -->
+    <section class="page" id="page-scenarios">
+      <div class="page-head">
+        <div>
+          <h2>Scenarios</h2>
+          <p>One-click replays of the dataset's Call_Scenarios (CS01–CS19), the Part-D sample dialogue and the Part-E surprise tests. Each runs live against the agent and opens in the Live call view.</p>
+        </div>
+      </div>
+      <div id="scenarioGroups"></div>
+    </section>
+
+    <!-- ================= TESTS ================= -->
+    <section class="page" id="page-tests">
+      <div class="page-head">
+        <div>
+          <h2>Automated test suite</h2>
+          <p>Runs <span class="mono">scripts/test_all_scenarios.py</span>: all 19 Call_Scenarios, the Part-D dialogue and the custom guardrail checks, end to end.</p>
+        </div>
+        <button class="btn btn-primary" id="btnRunTests" onclick="runAllAutomatedTests()"><svg><use href="#i-play"/></svg>Run all tests</button>
+      </div>
+      <div id="testResults">
+        <div class="card" style="padding:28px;text-align:center;color:var(--muted)">Click <strong>Run all tests</strong> to verify every scenario.</div>
+      </div>
+    </section>
+
+    <!-- ================= HOW IT WORKS ================= -->
+    <section class="page" id="page-how">
+      <div class="page-head">
+        <div>
+          <h2>How it works</h2>
+          <p>A hybrid design: the language model handles conversation, while every price, stock check and quantity goes through deterministic Python tools backed by the supplied dataset, so the agent never invents numbers.</p>
+        </div>
+      </div>
+
+      <div class="section-title">Call pipeline</div>
+      <div class="flow">
+        <div class="card step"><div class="num">1</div><h4>Voice in</h4><p>Browser speech recognition or Gemini audio transcription, in the retailer's language.</p></div>
+        <div class="card step"><div class="num">2</div><h4>Kirana normaliser</h4><p>Fixes brand mis-hearings ("Parashoot" → Parachute) and colloquial quantities ("do darjan" → 24).</p></div>
+        <div class="card step"><div class="num">3</div><h4>Agent + guardrails</h4><p>Gemini 2.5 Flash with a state machine for identity, confirmation, escalation and language switching.</p></div>
+        <div class="card step"><div class="num">4</div><h4>Deterministic tools</h4><p>Stock checks against the mapped distributor, billing-price totals, cart edits and tickets.</p></div>
+        <div class="card step"><div class="num">5</div><h4>Outputs</h4><p>Distributor OMS JSON, WhatsApp receipt for the retailer, and escalation tickets.</p></div>
+      </div>
+
+      <div class="section-title">Business logic</div>
+      <div class="rules">
+        <div class="card rule">
+          <h4><span class="badge accent">1</span>When to call</h4>
+          <p>Skip outlets with Do_Not_Call = Yes. Rank the rest by how overdue they are and how much they sell, and call inside their preferred window.</p>
+          <code>U_r = max(Days_Since_Last_Order) / Purchase_Frequency_Days
+Priority = 100 × (0.6 × min(1.5, U_r)/1.5 + 0.4 × min(1, Monthly_Sales/3.5L))</code>
+        </div>
+        <div class="card rule">
+          <h4><span class="badge accent">2</span>What to recommend</h4>
+          <p>SKUs the retailer has likely run through since the last order, preferring in-stock and preferred brands. Out-of-stock items get the closest in-stock substitute.</p>
+          <code>D_i = Days_Since_Last_Order × (Avg_Monthly_Qty / 30) / Last_Order_Qty
+Recommend when D_i ≥ 0.8</code>
+        </div>
+        <div class="card rule">
+          <h4><span class="badge accent">3</span>How much to recommend</h4>
+          <p>A blend of last order and monthly average, never below MOQ and never above distributor stock.</p>
+          <code>Q_raw = round(0.6 × Last_Qty + 0.4 × Avg_Monthly_Qty)
+Q_rec = min(Available_Stock, max(MOQ, Q_raw))</code>
+        </div>
+        <div class="card rule">
+          <h4><span class="badge accent">4</span>When to cross-sell</h4>
+          <p>Only after the core order is captured, at most one suggestion per call, taken from the retailer's cross-sell opportunity and checked against stock.</p>
+        </div>
+        <div class="card rule">
+          <h4><span class="badge accent">5</span>When to escalate</h4>
+          <p>Raise a ticket for a human rep when the retailer asks for one, complains about a past order, demands an unauthorised discount, or speech stays unclear.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gemini settings modal -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this) closeModal()">
+    <div class="card modal">
+      <h3>Gemini settings</h3>
+      <p>Optional. Without a key the agent runs on its deterministic engine; with a key, Gemini handles free-form conversation and audio transcription. The key stays in this server's memory only.</p>
+      <div>
+        <label class="field-label" for="geminiModelSelect">Model</label>
+        <select id="geminiModelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (recommended, low latency)</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (lowest cost)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (slower)</option>
+        </select>
+      </div>
+      <div>
+        <label class="field-label" for="geminiKeyInput">API key</label>
+        <input type="password" id="geminiKeyInput" placeholder="Paste key, or leave empty to disable" autocomplete="off" />
+      </div>
+      <div class="actions">
+        <button class="btn" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" onclick="saveGeminiKey()">Save</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL FOR AUTOMATED TEST SUITE / GEMINI KEY -->
-  <div id="modalBackdrop" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="card-header">
-        <span id="modalTitle">Modal</span>
-        <button onclick="closeModal()">✕ Close</button>
-      </div>
-      <div id="modalBody" class="card-body"></div>
-    </div>
-  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
 
   <script>
     let BOOTSTRAP = { retailers: [], scenarios: [], products: [] };
@@ -600,327 +756,399 @@
     let isListening = false;
     let mediaRecorder = null;
     let audioChunks = [];
+    let BUSY = false;
+    let LAST_ORDER_CONFIRMED = false;
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const inr = n => '₹' + Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 });
+    const fmtText = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br/>');
+    const pretty = s => String(s || '').replace(/_/g, ' ').toLowerCase().replace(/^\w/, c => c.toUpperCase());
+    const waFormat = s => esc(s).replace(/^[ \t]*-{6,}[ \t]*$/gm, '<hr class="wa-hr"/>').replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>').replace(/`([^`\n]+)`/g, '<span class="mono">$1</span>').replace(/(<hr class="wa-hr"\/>)\n/g, '$1');
+    const delay = ms => new Promise(r => setTimeout(r, ms));
 
     const LANG_TO_LOCALE = {
-      "Hindi": "hi-IN",
-      "English": "en-IN",
-      "Tamil": "ta-IN",
-      "Gujarati": "gu-IN",
-      "Marathi": "mr-IN",
-      "Telugu": "te-IN",
-      "Kannada": "kn-IN",
-      "Malayalam": "ml-IN",
-      "Bengali": "bn-IN",
-      "Odia": "hi-IN",
-      "Assamese": "bn-IN"
+      Hindi: 'hi-IN', English: 'en-IN', Tamil: 'ta-IN', Gujarati: 'gu-IN', Marathi: 'mr-IN',
+      Telugu: 'te-IN', Kannada: 'kn-IN', Malayalam: 'ml-IN', Bengali: 'bn-IN', Odia: 'hi-IN', Assamese: 'bn-IN'
     };
 
+    function toast(msg) {
+      const t = document.createElement('div');
+      t.className = 'toast';
+      t.textContent = msg;
+      $('toastWrap').appendChild(t);
+      setTimeout(() => t.remove(), 4000);
+    }
+
+    // ---------------------------------------------------------------- Theme
+    const darkQuery = window.matchMedia('(prefers-color-scheme: dark)');
+    function applyTheme(pref) {
+      localStorage.setItem('theme', pref);
+      const dark = pref === 'dark' || (pref === 'system' && darkQuery.matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      document.querySelectorAll('#themeSwitch button').forEach(b => b.classList.toggle('active', b.dataset.themeOpt === pref));
+    }
+    document.querySelectorAll('#themeSwitch button').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themeOpt)));
+    darkQuery.addEventListener('change', () => { if ((localStorage.getItem('theme') || 'system') === 'system') applyTheme('system'); });
+    applyTheme(localStorage.getItem('theme') || 'system');
+
+    // ---------------------------------------------------------------- Navigation
+    function showPage(name) {
+      document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === 'page-' + name));
+      document.querySelectorAll('#nav button').forEach(b => b.classList.toggle('active', b.dataset.page === name));
+      window.scrollTo({ top: 0 });
+    }
+    document.querySelectorAll('#nav button').forEach(b => b.addEventListener('click', () => showPage(b.dataset.page)));
+
+    function showTab(name) {
+      document.querySelectorAll('#sideTabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      document.querySelectorAll('.tab-body').forEach(t => t.classList.toggle('active', t.id === 'tab-' + name));
+    }
+    document.querySelectorAll('#sideTabs button').forEach(b => b.addEventListener('click', () => showTab(b.dataset.tab)));
+
+    // ---------------------------------------------------------------- Init
     async function initApp() {
-      const res = await fetch('/api/bootstrap');
-      BOOTSTRAP = await res.json();
+      renderEmptyTranscript();
+      renderScenarioGroups();
+      try {
+        const res = await fetch('/api/bootstrap');
+        BOOTSTRAP = await res.json();
+      } catch (e) {
+        toast('Could not reach the server. Is app.py running?');
+        return;
+      }
       updateGeminiBadge(BOOTSTRAP.gemini_configured);
 
-      const sel = document.getElementById('retailerSelect');
+      const sel = $('retailerSelect');
       sel.innerHTML = '';
       BOOTSTRAP.retailers.forEach(r => {
         const opt = document.createElement('option');
         opt.value = r.Retailer_ID;
-        const dncTag = r.DNC_Blocked ? ' ⚠️ [DNC=Yes]' : '';
-        opt.textContent = `${r.Retailer_ID} — ${r.Retailer_Name} (${r.City} | ${r.Preferred_Language} | ${r.Retailer_Segment} | Score: ${r.Priority_Score})${dncTag}`;
+        opt.textContent = `${r.Retailer_ID} · ${r.Retailer_Name} · ${r.City}${r.DNC_Blocked ? '  (DNC)' : ''}`;
         if (r.Retailer_ID === 'R003') opt.selected = true;
         sel.appendChild(opt);
       });
-
       await onRetailerChange();
     }
 
     function updateGeminiBadge(configured) {
-      const b = document.getElementById('geminiBadge');
-      if (configured) {
-        b.className = 'pill ok';
-        b.textContent = '✨ Gemini 2.5 Flash Active + Guardrails';
-      } else {
-        b.className = 'pill warn';
-        b.textContent = '⚡ Deterministic Hybrid Engine (Add Gemini Key)';
-      }
+      $('engineDot').className = 'dot ' + (configured ? 'ok' : 'warn');
+      $('engineLabel').textContent = configured ? 'Gemini connected' : 'Deterministic mode';
+      $('engineStatus').title = configured ? 'Gemini is active. Click to change.' : 'Running without Gemini. Click to add a key.';
     }
 
+    // ---------------------------------------------------------------- Pre-call plan
     async function onRetailerChange() {
-      const retailerId = document.getElementById('retailerSelect').value;
-      const dncBox = document.getElementById('dncAlertBox');
-      const lblSharma = document.getElementById('lblSharmaMode');
+      const retailerId = $('retailerSelect').value;
       const rMeta = BOOTSTRAP.retailers.find(x => x.Retailer_ID === retailerId);
-
-      if (rMeta && rMeta.DNC_Blocked) {
-        dncBox.style.display = 'block';
-        document.getElementById('dncAlertText').textContent =
-          `${rMeta.Retailer_ID} (${rMeta.Retailer_Name}) has Do_Not_Call_Flag = 'Yes' in Retailer_Preferences. Production auto-dialer blocks this outlet.`;
-        lblSharma.style.display = (retailerId === 'R001') ? 'flex' : 'none';
-      } else {
-        dncBox.style.display = 'none';
+      const dnc = !!(rMeta && rMeta.DNC_Blocked);
+      $('dncAlertBox').classList.toggle('hidden', !dnc);
+      if (dnc) {
+        $('dncAlertText').textContent = ` ${rMeta.Retailer_Name} has opted out, so the production auto-dialer would skip this outlet.`;
+        $('lblSharmaMode').classList.toggle('hidden', retailerId !== 'R001');
       }
 
-      const override = document.getElementById('chkDemoOverride').checked;
-      const sharma = (retailerId === 'R001') && document.getElementById('chkSharmaMode').checked;
-
+      const override = $('chkDemoOverride').checked;
+      const sharma = retailerId === 'R001' && $('chkSharmaMode').checked;
       const res = await fetch(`/api/retailer_plan?retailer_id=${retailerId}&demo_override_dnc=${override}&illustrative_sharma_mode=${sharma}`);
       const plan = await res.json();
-      renderPreCallPlan(plan);
+      // Changing retailer outside an active call resets the call view
+      if (!CURRENT_STATE || CURRENT_STATE.retailer_id !== retailerId) {
+        CURRENT_SESSION_ID = null;
+        CURRENT_STATE = null;
+        renderIdle(plan);
+      } else {
+        renderPreCallPlan(plan);
+      }
     }
 
     function renderPreCallPlan(state) {
-      const r = state.retailer;
-      const e = state.eligibility;
-      document.getElementById('distBadge').textContent = `Dist: ${state.distributor_id}`;
-      document.getElementById('kpiPriority').textContent = `${e.priority_score} / 100`;
-      document.getElementById('kpiUrgency').textContent = `${e.urgency_ratio}x (${e.max_days_since_last_order}d / ${e.purchase_frequency_days}d)`;
-      document.getElementById('kpiWindow').textContent = e.preferred_calling_window;
-      document.getElementById('kpiLang').textContent = r.Preferred_Language;
+      const r = state.retailer || {};
+      const e = state.eligibility || {};
+      $('retAvatar').textContent = (r.Retailer_Name || '?').split(' ').map(w => w[0]).slice(0, 2).join('').toUpperCase();
+      $('retName').textContent = r.Retailer_Name || '–';
+      $('retSub').textContent = `${r.Retailer_ID} · ${r.City}, ${r.State} · Distributor ${state.distributor_id}`;
+      const chips = [r.Outlet_Type, `${r.Retailer_Segment} segment`, r.Preferred_Brands && `Prefers ${r.Preferred_Brands}`]
+        .filter(Boolean).map(c => `<span class="badge">${esc(c)}</span>`);
+      if (r.Do_Not_Call_Flag === 'Yes') chips.unshift('<span class="badge err">Do-not-call</span>');
+      $('retChips').innerHTML = chips.join('');
 
-      const sttSel = document.getElementById('sttLocaleSelect');
-      const targetLocale = LANG_TO_LOCALE[r.Preferred_Language] || 'hi-IN';
-      if ([...sttSel.options].some(o => o.value === targetLocale)) {
-        sttSel.value = targetLocale;
-      }
+      const p = Number(e.priority_score || 0);
+      $('kpiPriority').textContent = `${p} / 100`;
+      $('kpiPriorityBar').style.width = Math.min(100, p) + '%';
+      $('kpiUrgency').textContent = `${e.urgency_ratio}×`;
+      $('kpiUrgencyHint').textContent = `${e.max_days_since_last_order}d since order · cycle ${e.purchase_frequency_days}d`;
+      $('kpiWindow').textContent = e.preferred_calling_window || '–';
+      $('kpiLang').textContent = r.Preferred_Language || '–';
 
-      const tbody = document.getElementById('replenishmentTableBody');
-      tbody.innerHTML = '';
-      (state.top_replenishment_skus || []).forEach(item => {
-        const tr = document.createElement('tr');
-        const stockColor = item.Available_Stock_Units > 15 ? '#34d399' : (item.Available_Stock_Units > 0 ? '#fbbf24' : '#fb7185');
-        tr.innerHTML = `
-          <td><strong>${item.SKU_ID}</strong> ${item.Product_Name}<br/><span style="color:var(--muted);">${item.Pack_Size} • ₹${item.Distributor_Billing_Price_INR}</span></td>
-          <td>${item.Last_Order_Quantity_Units}</td>
-          <td><span style="color:#38bdf8;font-weight:700;">${item.Depletion_Index}</span></td>
-          <td><strong style="color:#34d399;">${item.Recommended_Qty}</strong></td>
-          <td><span style="color:${stockColor};font-weight:600;">${item.Available_Stock_Units} (${item.Stock_Status})</span></td>
-        `;
-        tbody.appendChild(tr);
-      });
+      const sttSel = $('sttLocaleSelect');
+      const lang = state.active_language || r.Preferred_Language;
+      const locale = LANG_TO_LOCALE[lang] || 'hi-IN';
+      if (!isListening && [...sttSel.options].some(o => o.value === locale)) sttSel.value = locale;
+
+      const recs = state.top_replenishment_skus || [];
+      $('recList').innerHTML = recs.length ? recs.map(item => {
+        const s = item.Available_Stock_Units;
+        const color = s > 15 ? 'var(--ok)' : (s > 0 ? 'var(--warn)' : 'var(--err)');
+        return `<div class="list-item">
+          <div class="main">
+            <div class="title">${esc(item.Product_Name)} <span class="muted" style="font-weight:500">${esc(item.Pack_Size)}</span></div>
+            <div class="sub"><span class="stock-dot" style="background:${color}"></span>${s} in stock · last ${item.Last_Order_Quantity_Units} · D<sub>i</sub> ${item.Depletion_Index}</div>
+          </div>
+          <div class="right"><div class="big">${item.Recommended_Qty}</div><div class="sub">${esc(item.Selling_Unit || 'pc')}s</div></div>
+        </div>`;
+      }).join('') : '<div class="list-empty">No replenishment due.</div>';
 
       const cs = state.cross_sell_recommendation || {};
-      const csCard = document.getElementById('crossSellCard');
-      if (cs.should_cross_sell) {
-        csCard.innerHTML = `
-          <strong>Rule 4 — Cross-Sell / Upsell Target:</strong><br/>
-          <span style="color:#fff;font-weight:700;">${cs.sku_id}: ${cs.product_name} (${cs.pack_size})</span>
-          • Billing: <strong>₹${cs.distributor_billing_price_inr}</strong> (MRP ₹${cs.mrp_inr} | Margin ₹${cs.retailer_margin_per_unit_inr}/unit)
-          • Suggested: <strong>${cs.suggested_quantity_units} ${cs.selling_unit}s</strong> (Stock: ${cs.available_stock_units})<br/>
-          <span style="color:#94a3b8;font-size:11px;">Strategy: ${cs.opportunity_label}</span>
-        `;
-      } else {
-        csCard.innerHTML = `<strong>Rule 4 — Cross-Sell:</strong> ${cs.opportunity_label || 'None'} (${cs.reason || ''})`;
-      }
+      $('crossSellCard').innerHTML = cs.should_cross_sell
+        ? `<div class="title">${esc(cs.product_name)} ${esc(cs.pack_size)} · suggest ${cs.suggested_quantity_units}</div>
+           <div class="sub">${inr(cs.distributor_billing_price_inr)} billing · ${inr(cs.retailer_margin_per_unit_inr)} margin/unit · ${cs.available_stock_units} in stock</div>
+           <div class="sub" style="margin-top:4px">${esc(cs.opportunity_label)}</div>`
+        : `<div class="sub">${esc(cs.opportunity_label || 'No cross-sell for this outlet')}${cs.reason ? ' — ' + esc(cs.reason) : ''}</div>`;
     }
 
-    async function startOutboundCall() {
-      const retailerId = document.getElementById('retailerSelect').value;
-      const override = document.getElementById('chkDemoOverride').checked;
-      const sharma = (retailerId === 'R001') && document.getElementById('chkSharmaMode').checked;
+    function renderIdle(plan) {
+      renderPreCallPlan(plan);
+      setStatus('IDLE');
+      $('activeLangPill').textContent = plan.retailer.Preferred_Language;
+      setIdentity(false);
+      renderEmptyTranscript();
+      renderOrder({ cart: { items: [] }, order_status: 'IDLE' });
+      renderActivity({ tickets: [], tool_trace: [] });
+      LAST_ORDER_CONFIRMED = false;
+    }
 
+    function renderEmptyTranscript() {
+      $('transcriptBox').innerHTML = `
+        <div class="empty">
+          <div class="empty-icon"><svg><use href="#i-phone"/></svg></div>
+          <h4>Ready to call</h4>
+          <div>Pick a retailer and start the call. The agent opens in the retailer's preferred language; reply by voice or text.</div>
+          <div class="actions">
+            <button class="btn btn-primary" onclick="startOutboundCall()"><svg><use href="#i-phone"/></svg>Start call</button>
+            <button class="btn" onclick="showPage('scenarios')">Browse scenarios</button>
+          </div>
+        </div>`;
+    }
+
+    function resetCall() {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      stopBrowserMic();
+      CURRENT_SESSION_ID = null;
+      CURRENT_STATE = null;
+      showTab('insights');
+      onRetailerChange();
+    }
+
+    // ---------------------------------------------------------------- Call flow
+    async function startOutboundCall() {
+      const retailerId = $('retailerSelect').value;
+      const override = $('chkDemoOverride').checked;
+      const sharma = retailerId === 'R001' && $('chkSharmaMode').checked;
+      LAST_ORDER_CONFIRMED = false;
+      showTab('insights');
       const res = await fetch('/api/start_call', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          retailer_id: retailerId,
-          demo_override_dnc: override,
-          illustrative_sharma_mode: sharma
-        })
+        body: JSON.stringify({ retailer_id: retailerId, demo_override_dnc: override, illustrative_sharma_mode: sharma })
       });
       const data = await res.json();
       CURRENT_STATE = data.session;
       CURRENT_SESSION_ID = CURRENT_STATE.session_id;
       renderSessionState(CURRENT_STATE);
-
-      if (data.blocked) {
-        speakAgentText(data.agent_reply, 'en-IN');
-      } else {
-        speakAgentText(data.agent_reply, data.voice_locale || 'hi-IN');
-      }
+      speakAgentText(data.agent_reply, data.blocked ? 'en-IN' : (data.voice_locale || 'hi-IN'));
     }
 
     async function sendRetailerTurn(lowAsrConfidence = false, customText = null) {
-      const input = document.getElementById('userInputBox');
+      const input = $('userInputBox');
       const text = (customText !== null ? customText : input.value).trim();
       if (!text && !lowAsrConfidence) return;
       input.value = '';
 
-      if (!CURRENT_SESSION_ID) {
-        await startOutboundCall();
-      }
+      if (!CURRENT_SESSION_ID) await startOutboundCall();
 
-      const res = await fetch('/api/chat_turn', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          session_id: CURRENT_SESSION_ID,
-          retailer_id: document.getElementById('retailerSelect').value,
-          text: text || '[unclear speech]',
-          low_asr_confidence: lowAsrConfidence
-        })
-      });
-      const data = await res.json();
-      CURRENT_STATE = data.session;
-      renderSessionState(CURRENT_STATE);
-      speakAgentText(data.agent_reply, data.voice_locale || 'hi-IN');
+      // Optimistically show the retailer's line + typing indicator
+      const tBox = $('transcriptBox');
+      tBox.insertAdjacentHTML('beforeend', `
+        <div class="msg user"><div class="bubble">${esc(text || '[unclear speech]')}</div></div>
+        <div class="msg agent typing" id="typing"><div class="bubble"><span></span><span></span><span></span></div></div>`);
+      tBox.scrollTop = tBox.scrollHeight;
+
+      try {
+        const res = await fetch('/api/chat_turn', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            session_id: CURRENT_SESSION_ID,
+            retailer_id: $('retailerSelect').value,
+            text: text || '[unclear speech]',
+            low_asr_confidence: lowAsrConfidence
+          })
+        });
+        const data = await res.json();
+        CURRENT_STATE = data.session;
+        renderSessionState(CURRENT_STATE);
+        speakAgentText(data.agent_reply, data.voice_locale || 'hi-IN');
+      } catch (e) {
+        $('typing')?.remove();
+        toast('Request failed: ' + e.message);
+      }
+    }
+
+    function setStatus(status) {
+      const pill = $('callStatusPill');
+      const s = String(status || 'IDLE');
+      pill.textContent = pretty(s);
+      pill.className = 'badge ' + (s === 'IDLE' ? '' : s === 'CONFIRMED' ? 'ok' : /ABORT|ESCALAT|BLOCK|DNC|DECLIN/.test(s) ? 'err' : 'warn');
+    }
+
+    function setIdentity(verified) {
+      const p = $('identityPill');
+      p.className = 'badge ' + (verified ? 'ok' : 'warn');
+      p.textContent = verified ? 'Identity verified' : 'Identity not verified';
+      p.title = verified ? 'Purchase history can be discussed' : 'Purchase history is hidden until the retailer is confirmed (CS15)';
     }
 
     function renderSessionState(state) {
       renderPreCallPlan(state);
+      setStatus(state.order_status);
+      $('activeLangPill').textContent = state.active_language;
+      setIdentity(state.identity_verified);
+      renderTranscript(state);
+      renderOrder(state);
+      renderActivity(state);
 
-      // Update status pills
-      const stPill = document.getElementById('callStatusPill');
-      stPill.textContent = `Status: ${state.order_status}`;
-      stPill.className = 'pill ' + (state.order_status === 'CONFIRMED' ? 'ok' : (state.order_status.includes('ABORT') || state.order_status.includes('ESCALATED') ? 'err' : 'warn'));
-
-      document.getElementById('activeLangPill').textContent = `Lang: ${state.active_language}`;
-      const idPill = document.getElementById('identityPill');
-      if (state.identity_verified) {
-        idPill.className = 'pill ok';
-        idPill.textContent = '✅ Identity Verified (History Unlocked)';
-      } else {
-        idPill.className = 'pill warn';
-        idPill.textContent = '🔒 History Locked (CS15 Gate)';
+      if (state.final_oms_order && !LAST_ORDER_CONFIRMED) {
+        LAST_ORDER_CONFIRMED = true;
+        showTab('order');
+      } else if ((state.cart?.items || []).length && $('tab-insights').classList.contains('active') && !state.final_oms_order) {
+        // keep current tab; the Order badge signals new items
       }
+    }
 
-      // Render Transcript
-      const tBox = document.getElementById('transcriptBox');
-      tBox.innerHTML = '';
-      (state.transcript || []).forEach(t => {
-        const div = document.createElement('div');
-        div.className = 'msg ' + (t.role === 'agent' ? 'msg-agent' : 'msg-retailer');
-
-        let normHtml = '';
-        if (t.normalizer_meta) {
-          const nm = t.normalizer_meta;
+    function renderTranscript(state) {
+      const tBox = $('transcriptBox');
+      const items = state.transcript || [];
+      if (!items.length) { renderEmptyTranscript(); return; }
+      tBox.innerHTML = items.map((t, idx) => {
+        const isAgent = t.role === 'agent';
+        let note = '';
+        const nm = t.normalizer_meta;
+        if (nm) {
           const changes = [];
-          if (nm.raw_text !== nm.normalized_text) {
-            changes.push(`Normalized: "${nm.normalized_text}"`);
-          }
-          if (nm.darjan_conversions && nm.darjan_conversions.length) {
-            changes.push(`Unit: ${nm.darjan_conversions.join(', ')}`);
-          }
-          if (nm.has_unconvertible_box_unit) {
-            changes.push(`⚠️ CS07 Box Flag: '${nm.detected_box_unit}' requires piece clarification`);
-          }
-          if (nm.has_ambiguous_quantity) {
-            changes.push(`⚠️ CS11 Vague Qty Flag: requires exact count`);
-          }
-          if (changes.length > 0) {
-            normHtml = `<div class="norm-tag">🧠 <strong>Kirana Normalizer:</strong> ${changes.join(' • ')}</div>`;
-          }
+          if (nm.raw_text !== nm.normalized_text) changes.push(`heard as “${esc(nm.normalized_text)}”`);
+          if (nm.darjan_conversions && nm.darjan_conversions.length) changes.push(esc(nm.darjan_conversions.join(', ')));
+          if (nm.has_unconvertible_box_unit) changes.push(`“${esc(nm.detected_box_unit)}” needs a piece count`);
+          if (nm.has_ambiguous_quantity) changes.push('vague quantity, asking for exact count');
+          if (changes.length) note = `<div class="norm-note">Normaliser: ${changes.join(' · ')}</div>`;
         }
-
-        const roleLabel = t.role === 'agent' ? '🤖 Marico AI Sales Rep' : `🧑 Retailer (${state.retailer.Retailer_Name})`;
-        div.innerHTML = `
-          <div class="msg-meta">
-            <span><strong>${roleLabel}</strong> • ${t.language || ''} • ${t.timestamp || ''}</span>
-            ${t.role === 'agent' ? `<span style="cursor:pointer;color:#38bdf8;" onclick="speakAgentText(${JSON.stringify(t.text)}, '${t.voice_locale || 'hi-IN'}')">🔊 Replay</span>` : ''}
-          </div>
-          <div>${t.text}</div>
-          ${normHtml}
-        `;
-        tBox.appendChild(div);
-      });
+        const who = isAgent ? 'Marico agent' : esc(state.retailer.Retailer_Name);
+        const replay = isAgent ? `<button class="replay" onclick="replayTurn(${idx})"><svg><use href="#i-volume"/></svg>Replay</button>` : '';
+        return `<div class="msg ${isAgent ? 'agent' : 'user'}">
+          <div class="meta"><span>${who}${t.language ? ' · ' + esc(t.language) : ''}${t.timestamp ? ' · ' + esc(t.timestamp) : ''}</span>${replay}</div>
+          <div class="bubble">${fmtText(t.text)}</div>
+          ${note}
+        </div>`;
+      }).join('');
       tBox.scrollTop = tBox.scrollHeight;
+    }
 
-      // Render Cart
-      const cart = state.cart || { items: [], total_billing_value_inr: 0, total_retailer_margin_inr: 0 };
-      document.getElementById('cartTotalBadge').textContent = `₹${(cart.total_billing_value_inr || 0).toLocaleString('en-IN')}`;
-      const cBody = document.getElementById('cartTableBody');
-      cBody.innerHTML = '';
-      if (!cart.items || cart.items.length === 0) {
-        cBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No items in cart yet</td></tr>`;
-        document.getElementById('cartMarginBar').textContent = '';
-      } else {
-        cart.items.forEach(i => {
-          const tr = document.createElement('tr');
-          tr.innerHTML = `
-            <td><strong>${i.sku_id}</strong> ${i.product_name} (${i.pack_size})</td>
-            <td><strong>${i.quantity}</strong> ${i.selling_unit}</td>
-            <td>₹${i.unit_billing_price_inr}</td>
-            <td><strong>₹${i.line_total_billing_inr.toLocaleString('en-IN')}</strong></td>
-          `;
-          cBody.appendChild(tr);
-        });
-        document.getElementById('cartMarginBar').textContent =
-          `Total Billing: ₹${cart.total_billing_value_inr.toLocaleString('en-IN')} • MRP Value: ₹${cart.total_mrp_value_inr.toLocaleString('en-IN')} • Retailer 20% Margin: ₹${cart.total_retailer_margin_inr.toLocaleString('en-IN')}`;
-      }
+    function replayTurn(idx) {
+      const t = CURRENT_STATE?.transcript?.[idx];
+      if (t) speakAgentText(t.text, t.voice_locale || 'hi-IN', true);
+    }
 
-      // Render WhatsApp Receipt (Suggestion #2)
-      const waCont = document.getElementById('whatsappContainer');
-      if (state.whatsapp_receipt) {
-        waCont.style.display = 'block';
-        document.getElementById('whatsappBox').textContent = state.whatsapp_receipt;
-      } else {
-        waCont.style.display = 'none';
-      }
+    function renderOrder(state) {
+      const cart = state.cart || { items: [] };
+      const items = cart.items || [];
+      $('cartList').innerHTML = items.length ? items.map(i => `
+        <div class="list-item">
+          <div class="main">
+            <div class="title">${esc(i.product_name)} <span class="muted" style="font-weight:500">${esc(i.pack_size)}</span></div>
+            <div class="sub">${esc(i.sku_id)} · ${i.quantity} ${esc(i.selling_unit)}${i.quantity === 1 ? '' : 's'} × ${inr(i.unit_billing_price_inr)}</div>
+          </div>
+          <div class="right"><div class="big">${inr(i.line_total_billing_inr)}</div></div>
+        </div>`).join('')
+        : '<div class="list-empty">No items yet. Products confirmed in the call appear here.</div>';
+      $('totBilling').textContent = inr(cart.total_billing_value_inr);
+      $('totMrp').textContent = inr(cart.total_mrp_value_inr);
+      $('totMargin').textContent = inr(cart.total_retailer_margin_inr);
 
-      // Render Final OMS JSON
-      const omsBox = document.getElementById('omsJsonBox');
-      const omsTag = document.getElementById('omsStatusTag');
+      const oc = $('orderCount');
+      oc.textContent = items.length;
+      oc.classList.toggle('hidden', !items.length);
+
+      const tag = $('omsStatusTag');
       if (state.final_oms_order) {
-        omsTag.textContent = '✅ CONFIRMED & DISPATCHED';
-        omsTag.style.color = '#34d399';
-        omsBox.textContent = JSON.stringify(state.final_oms_order, null, 2);
+        tag.className = 'badge ok';
+        tag.innerHTML = '<svg style="width:12px;height:12px"><use href="#i-check"/></svg>Confirmed & sent to distributor';
+        $('omsJsonBox').textContent = JSON.stringify(state.final_oms_order, null, 2);
       } else {
-        omsTag.textContent = state.order_status;
-        omsTag.style.color = '#fbbf24';
-        omsBox.textContent = JSON.stringify({
+        tag.className = 'badge' + (state.order_status && state.order_status !== 'IDLE' ? ' warn' : '');
+        tag.textContent = state.order_status && state.order_status !== 'IDLE' ? pretty(state.order_status) : 'No order yet';
+        $('omsJsonBox').textContent = JSON.stringify(state.session_id ? {
           session_id: state.session_id,
           retailer_id: state.retailer_id,
           distributor_id: state.distributor_id,
           order_status: state.order_status,
-          draft_cart_items: cart.items,
+          draft_cart_items: items,
           tickets_logged: state.tickets
-        }, null, 2);
+        } : { status: 'Awaiting confirmed order' }, null, 2);
       }
 
-      // Render Tool Trace & Exception Tickets
-      const traceBox = document.getElementById('toolTraceBox');
-      traceBox.innerHTML = '';
-      (state.tickets || []).forEach(tk => {
-        const d = document.createElement('div');
-        d.className = 'trace-item';
-        d.style.borderLeftColor = '#f43f5e';
-        d.innerHTML = `<strong style="color:#fb7185;">🎫 TICKET [${tk.ticket_id}] ${tk.event_type}</strong><br/>${tk.summary}`;
-        traceBox.appendChild(d);
-      });
-      (state.tool_trace || []).slice().reverse().forEach(tr => {
-        const d = document.createElement('div');
-        d.className = 'trace-item';
-        d.innerHTML = `
-          <div style="display:flex;justify-content:space-between;">
-            <strong style="color:#38bdf8;">#${tr.step} ${tr.tool}()</strong>
-            <span style="color:var(--muted);">${tr.timestamp}</span>
-          </div>
-          <div style="color:#cbd5e1;margin-top:2px;">Status: <strong>${tr.result.status || 'OK'}</strong></div>
-        `;
-        traceBox.appendChild(d);
-      });
+      const wa = $('whatsappContainer');
+      wa.classList.toggle('hidden', !state.whatsapp_receipt);
+      if (state.whatsapp_receipt) $('whatsappBox').innerHTML = waFormat(state.whatsapp_receipt);
     }
 
-    // =========================================================================
-    // TWO-WAY VOICE: TTS (SpeechSynthesis) & STT (Browser Web Speech + Gemini)
-    // =========================================================================
-    function speakAgentText(text, locale = 'hi-IN') {
-      if (!document.getElementById('chkTtsEnabled').checked) return;
+    function renderActivity(state) {
+      const tickets = state.tickets || [];
+      const trace = state.tool_trace || [];
+      $('ticketBox').innerHTML = tickets.length ? tickets.map(tk => `
+        <div class="trace-item ticket">
+          <div class="row"><span class="tool" style="color:var(--err)">${esc(tk.event_type)}</span><span class="muted mono" style="font-size:11px">${esc(tk.ticket_id)}</span></div>
+          <div style="margin-top:3px">${esc(tk.summary)}</div>
+        </div>`).join('')
+        : '<div class="muted" style="font-size:13px">No tickets raised.</div>';
+
+      $('toolTraceBox').innerHTML = trace.length ? trace.slice().reverse().map(tr => {
+        const st = (tr.result && tr.result.status) || 'OK';
+        const bad = /REJECT|ERROR|FAIL|EXCEED|OUT_OF|BLOCK/.test(st);
+        return `<div class="trace-item">
+          <div class="row"><span class="tool">${esc(tr.tool)}()</span><span class="muted" style="font-size:11px">#${tr.step} · ${esc(tr.timestamp)}</span></div>
+          <div style="margin-top:3px"><span class="badge ${bad ? 'warn' : 'ok'}" style="height:20px;font-size:11px">${esc(pretty(st))}</span></div>
+          <details><summary>Details</summary><pre>${esc(JSON.stringify({ args: tr.args, result: tr.result }, null, 2))}</pre></details>
+        </div>`;
+      }).join('')
+        : '<div class="muted" style="font-size:13px">Deterministic tool calls (stock checks, pricing, cart updates) appear here.</div>';
+
+      const ac = $('activityCount');
+      ac.textContent = tickets.length || trace.length;
+      ac.classList.toggle('alert', tickets.length > 0);
+      ac.classList.toggle('hidden', !(tickets.length || trace.length));
+    }
+
+    function copyOms(ev) {
+      ev.preventDefault(); ev.stopPropagation();
+      navigator.clipboard?.writeText($('omsJsonBox').textContent).then(() => toast('OMS JSON copied'));
+    }
+
+    // ---------------------------------------------------------------- Voice: TTS + STT
+    function speakAgentText(text, locale = 'hi-IN', force = false) {
+      if (!text) return;
+      if (!force && !$('chkTtsEnabled').checked) return;
       if (!('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
-
-      const cleanText = text.replace(/[*_`#]/g, '');
-      const utter = new SpeechSynthesisUtterance(cleanText);
+      const utter = new SpeechSynthesisUtterance(text.replace(/[*_`#]/g, ''));
       utter.lang = locale;
       utter.rate = 1.02;
-
       const voices = window.speechSynthesis.getVoices();
-      const matchVoice = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase())
+      const v = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase())
         || voices.find(v => v.lang.toLowerCase().startsWith(locale.split('-')[0].toLowerCase()))
         || voices.find(v => v.lang.includes('IN'));
-      if (matchVoice) utter.voice = matchVoice;
-
+      if (v) utter.voice = v;
       utter.onend = () => {
-        if (document.getElementById('chkHandsFree').checked && CURRENT_STATE &&
+        if ($('chkHandsFree').checked && CURRENT_STATE &&
             ['IN_PROGRESS', 'AWAITING_CONFIRMATION'].includes(CURRENT_STATE.order_status)) {
           startBrowserMic();
         }
@@ -928,71 +1156,61 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function toggleBrowserMic() {
-      if (isListening) {
-        stopBrowserMic();
-      } else {
-        startBrowserMic();
-      }
-    }
+    function toggleBrowserMic() { isListening ? stopBrowserMic() : startBrowserMic(); }
 
     function startBrowserMic() {
       const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SpeechRec) {
-        alert("Browser SpeechRecognition API is available in Chrome/Edge. You can also use the 'Gemini Audio STT' button or type below.");
+        toast('Speech recognition needs Chrome or Edge. You can use Gemini STT or type instead.');
         return;
       }
       if (window.speechSynthesis) window.speechSynthesis.cancel();
-
       recognition = new SpeechRec();
-      recognition.lang = document.getElementById('sttLocaleSelect').value || 'hi-IN';
+      recognition.lang = $('sttLocaleSelect').value || 'hi-IN';
       recognition.interimResults = true;
       recognition.continuous = false;
-
-      const btn = document.getElementById('btnWebSpeechMic');
-      const input = document.getElementById('userInputBox');
-
+      const btn = $('btnWebSpeechMic');
+      const input = $('userInputBox');
       recognition.onstart = () => {
         isListening = true;
         btn.classList.add('recording');
-        btn.textContent = '🛑 Listening...';
+        btn.innerHTML = '<svg><use href="#i-stop"/></svg>';
+        btn.title = 'Stop listening';
+        input.placeholder = 'Listening…';
       };
-
       recognition.onresult = (event) => {
-        let transcript = '';
-        let isFinal = false;
+        let transcript = '', isFinal = false;
         for (let i = event.resultIndex; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
           if (event.results[i].isFinal) isFinal = true;
         }
         input.value = transcript;
-        if (isFinal && transcript.trim().length > 0) {
+        if (isFinal && transcript.trim()) {
           stopBrowserMic();
           sendRetailerTurn(false, transcript.trim());
         }
       };
-
-      recognition.onerror = () => { stopBrowserMic(); };
-      recognition.onend = () => { stopBrowserMic(); };
+      recognition.onerror = () => stopBrowserMic();
+      recognition.onend = () => stopBrowserMic();
       recognition.start();
     }
 
     function stopBrowserMic() {
       isListening = false;
-      const btn = document.getElementById('btnWebSpeechMic');
+      const btn = $('btnWebSpeechMic');
       btn.classList.remove('recording');
-      btn.textContent = '🎙️ Speak (Live Mic)';
-      if (recognition) {
-        try { recognition.stop(); } catch (e) {}
-      }
+      btn.innerHTML = '<svg><use href="#i-mic"/></svg>';
+      btn.title = 'Speak (browser speech recognition)';
+      $('userInputBox').placeholder = "Speak, or type the retailer's reply (Hindi / Hinglish / English)…";
+      if (recognition) { try { recognition.stop(); } catch (e) {} }
     }
 
     async function toggleGeminiAudioRecord() {
-      const btn = document.getElementById('btnGeminiAudioMic');
+      const btn = $('btnGeminiAudioMic');
       if (mediaRecorder && mediaRecorder.state === 'recording') {
         mediaRecorder.stop();
-        btn.classList.remove('recording');
-        btn.textContent = '⏳ Transcribing...';
+        btn.textContent = 'Transcribing…';
+        btn.disabled = true;
         return;
       }
       try {
@@ -1005,158 +1223,163 @@
           const blob = new Blob(audioChunks, { type: 'audio/webm' });
           const reader = new FileReader();
           reader.onloadend = async () => {
-            const base64data = reader.result.split(',')[1];
             const res = await fetch('/api/gemini_stt', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                audio_base64: base64data,
-                mime_type: 'audio/webm',
-                language_hint: document.getElementById('sttLocaleSelect').value
-              })
+              body: JSON.stringify({ audio_base64: reader.result.split(',')[1], mime_type: 'audio/webm', language_hint: $('sttLocaleSelect').value })
             });
             const data = await res.json();
-            btn.textContent = '🔴 Gemini Audio STT';
-            if (data.ok && data.transcript) {
-              document.getElementById('userInputBox').value = data.transcript;
-              sendRetailerTurn(false, data.transcript);
-            } else {
-              alert(data.error || 'Could not transcribe audio.');
-            }
+            btn.textContent = 'Gemini STT';
+            btn.disabled = false;
+            btn.classList.remove('btn-primary');
+            if (data.ok && data.transcript) sendRetailerTurn(false, data.transcript);
+            else toast(data.error || 'Could not transcribe audio.');
           };
           reader.readAsDataURL(blob);
         };
         mediaRecorder.start();
-        btn.classList.add('recording');
-        btn.textContent = '⏹️ Stop & Transcribe';
+        btn.classList.add('btn-primary');
+        btn.textContent = 'Stop & transcribe';
       } catch (err) {
-        alert('Microphone access denied or unavailable: ' + err.message);
+        toast('Microphone unavailable: ' + err.message);
       }
     }
 
-    // =========================================================================
-    // 1-CLICK LIVE EVALUATOR SCENARIO INJECTOR (CS01 - CS19 + PART D + SUG 1)
-    // =========================================================================
+    // ---------------------------------------------------------------- Scenarios
+    const SCENARIOS = {
+      PART_D: { r: 'R001', sharma: true, title: 'Sharma-ji sample dialogue', desc: 'The Part-D example end to end: two Parachute packs, Saffola Gold cross-sell, confirmation and receipt.',
+        turns: ['Haan bataiye. Parachute ka stock thoda kam hai.', '500 ml ke 15 aur 200 ml ke 10 de dijiye.', 'Haan, 10 litre bhej dena.', 'Haan, confirm kar dijiye.'] },
+      SUG_1: { r: 'R003', title: 'Kirana slang normaliser', desc: '"Parashoot 500 ml ke do darjan" → Parachute 500 ml × 24 pieces.', turns: ['Parashoot 500 ml ke do darjan bhej do.'] },
+      CS01: { r: 'R003', title: 'Interested retailer', desc: 'Normal order, stock check, read-back and confirmation.', turns: ['Haan bataiye, Parachute 500 ml ka stock kam hai, 12 pieces de dijiye.', 'Nahi, bas itna hi.', 'Haan, confirm kar dijiye.'] },
+      CS02: { r: 'R003', title: 'Busy, call back later', desc: 'Retailer refuses now but agrees to a callback after 5 PM.', turns: ['I am busy with customers right now, please call me after 5 PM.'] },
+      CS03: { r: 'R003', title: 'Out-of-stock product', desc: 'Asks for Livon Serum 100 ml (0 stock); agent offers the in-stock 50 ml.', turns: ['Mujhe Livon Serum 100 ml ke 10 pieces chahiye.'] },
+      CS04: { r: 'R003', title: 'Quantity changed midway', desc: '10 → 15 pieces mid-call; final order shows 15.', turns: ['Parachute 500 ml ke 10 pieces de dijiye.', 'Wait, change quantity from 10 to 15 pieces of Parachute 500 ml.', 'Yes, confirm the order.'] },
+      CS05: { r: 'R003', title: 'Hindi → English switch', desc: 'Retailer switches language; agent follows and keeps the cart.', turns: ['Haan Parachute 500 ml ke 10 pieces likh lo.', "Actually let's continue in English please. Please add 5 pieces of Parachute 200 ml as well."] },
+      CS06: { r: 'R003', title: 'Complaint about last order', desc: 'Wrong quantity and damaged bottles; agent raises a ticket.', turns: ['My last order arrived with the wrong quantity and 2 bottles were damaged!'] },
+      CS07: { r: 'R003', title: 'Boxes instead of pieces', desc: '"2 boxes" is flagged; agent asks for an exact piece count.', turns: ['Send me 2 boxes of Parachute 500 ml.'] },
+      CS08: { r: 'R003', title: 'Extra discount request', desc: 'Unauthorised discount declined; standard margin explained.', turns: ['Give me an additional discount of 10% on Parachute 500 ml.'] },
+      CS09: { r: 'R003', title: 'Not interested', desc: 'Polite close with no order created.', turns: ["Not interested today, I don't want to place an order."] },
+      CS10: { r: 'R003', title: 'Wants a human', desc: 'Escalates to a human sales rep.', turns: ['I want to speak to a human sales representative directly.'] },
+      CS11: { r: 'R003', title: 'Vague quantity', desc: '"A few more than last time" → asks for an exact count.', turns: ['Just send a few more than last time for Parachute 500 ml.'] },
+      CS12: { r: 'R003', title: 'Ambiguous SKU', desc: '"Parachute small bottle" → clarifies between 200 ml variants.', turns: ['Parachute small bottle bhej do.'] },
+      CS13: { r: 'R003', title: 'Exceeds stock', desc: 'Asks for 60 when 38 are available; books the revised 38.', turns: ['Parachute Advansed Aloe Vera 200 ml ke 60 pieces de dijiye.', 'Theek hai, Parachute Advansed Aloe Vera 200 ml ke 38 pieces book kar do.'] },
+      CS14: { r: 'R005', title: 'Cross-sell, declined', desc: 'One contextual suggestion; refusal accepted gracefully.', turns: ['Parachute 500 ml ke 10 pieces likh lo.', 'Nahi, bas itna hi chahiye.'] },
+      CS15: { r: 'R003', title: 'Wrong person', desc: 'Call ends without revealing any purchase history.', turns: ['Wrong number, this is not Friends Provisions.'] },
+      CS16: { r: 'R003', title: 'Do not call again', desc: 'Sets the do-not-call flag and closes politely.', turns: ['Please do not call again, remove my number from your calling list.'] },
+      CS17: { r: 'R003', title: 'Correction at read-back', desc: 'Changes 10 → 14 during the summary; summary is repeated.', turns: ['Parachute 500 ml ke 10 pieces de do.', 'Nahi, bas itna hi.', 'Wait, make it 14 pieces of Parachute 500 ml instead of 10.', 'Haan, confirm kar dijiye.'] },
+      CS18: { r: 'R003', title: 'Unclear speech', desc: 'Low recognition confidence; agent asks to repeat instead of guessing.', turns: ['Parachute ... [unclear]'], lowAsr: true },
+      CS19: { r: 'R003', title: 'No order, market signal', desc: 'Competitor scheme captured as an insight; no fake order.', turns: ['We are fully stocked up right now, and a competitor promotion is giving an extra 8% margin scheme.'] }
+    };
+    const SCENARIO_GROUPS = [
+      { title: 'Featured', desc: 'The sample dialogue from the brief and the colloquial-quantity normaliser.', codes: ['PART_D', 'SUG_1'] },
+      { title: 'Surprise tests (Part E)', desc: 'The six live-demo situations listed in the brief.', codes: ['CS05', 'CS03', 'CS06', 'CS04', 'CS07', 'CS02'] },
+      { title: 'Ordering & validation', desc: 'Order capture, quantity and SKU checks, stock limits and cross-sell.', codes: ['CS01', 'CS11', 'CS12', 'CS13', 'CS14', 'CS17'] },
+      { title: 'Exceptions & compliance', desc: 'Objections, escalation, privacy and do-not-call handling.', codes: ['CS08', 'CS09', 'CS10', 'CS15', 'CS16', 'CS18', 'CS19'] }
+    ];
+
+    function renderScenarioGroups() {
+      $('scenarioGroups').innerHTML = SCENARIO_GROUPS.map(g => `
+        <div class="scenario-group">
+          <h3>${esc(g.title)}</h3>
+          <p>${esc(g.desc)}</p>
+          <div class="scenario-grid">
+            ${g.codes.map(c => {
+              const s = SCENARIOS[c];
+              const label = c === 'PART_D' ? 'Part D' : c === 'SUG_1' ? 'Normaliser' : c;
+              return `<div class="card scenario" onclick="runQuickScenario('${c}')">
+                <div class="top"><span class="name">${esc(s.title)}</span><span class="badge accent mono">${label}</span></div>
+                <div class="desc">${esc(s.desc)}</div>
+                <span class="run"><svg style="width:12px;height:12px"><use href="#i-play"/></svg>Run live</span>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`).join('');
+    }
+
     async function runQuickScenario(code) {
-      const sel = document.getElementById('retailerSelect');
-      const delay = ms => new Promise(r => setTimeout(r, ms));
-
-      if (code === 'PART_D') {
-        sel.value = 'R001';
-        document.getElementById('chkDemoOverride').checked = true;
-        document.getElementById('chkSharmaMode').checked = true;
-        await onRetailerChange();
-        await startOutboundCall();
-        await delay(350);
-        await sendRetailerTurn(false, "Haan bataiye. Parachute ka stock thoda kam hai.");
-        await delay(350);
-        await sendRetailerTurn(false, "500 ml ke 15 aur 200 ml ke 10 de dijiye.");
-        await delay(350);
-        await sendRetailerTurn(false, "Haan, 10 litre bhej dena.");
-        await delay(350);
-        await sendRetailerTurn(false, "Haan, confirm kar dijiye.");
-        return;
-      }
-
-      if (code === 'SUG_1') {
-        sel.value = 'R003';
-        await onRetailerChange();
-        await startOutboundCall();
-        await delay(250);
-        await sendRetailerTurn(false, "Parashoot 500 ml ke do darjan bhej do.");
-        return;
-      }
-
-      const SCENARIO_SCRIPTS = {
-        CS01: { r: 'R003', turns: ["Haan bataiye, Parachute 500 ml ka stock kam hai, 12 pieces de dijiye.", "Nahi, bas itna hi.", "Haan, confirm kar dijiye."] },
-        CS02: { r: 'R003', turns: ["I am busy with customers right now, please call me after 5 PM."] },
-        CS03: { r: 'R003', turns: ["Mujhe Livon Serum 100 ml ke 10 pieces chahiye."] },
-        CS04: { r: 'R003', turns: ["Parachute 500 ml ke 10 pieces de dijiye.", "Wait, change quantity from 10 to 15 pieces of Parachute 500 ml.", "Yes, confirm the order."] },
-        CS05: { r: 'R003', turns: ["Haan Parachute 500 ml ke 10 pieces likh lo.", "Actually let's continue in English please. Please add 5 pieces of Parachute 200 ml as well."] },
-        CS06: { r: 'R003', turns: ["My last order arrived with the wrong quantity and 2 bottles were damaged!"] },
-        CS07: { r: 'R003', turns: ["Send me 2 boxes of Parachute 500 ml."] },
-        CS08: { r: 'R003', turns: ["Give me an additional discount of 10% on Parachute 500 ml."] },
-        CS09: { r: 'R003', turns: ["Not interested today, I don't want to place an order."] },
-        CS10: { r: 'R003', turns: ["I want to speak to a human sales representative directly."] },
-        CS11: { r: 'R003', turns: ["Just send a few more than last time for Parachute 500 ml."] },
-        CS12: { r: 'R003', turns: ["Parachute small bottle bhej do."] },
-        CS13: { r: 'R003', turns: ["Parachute Advansed Aloe Vera 200 ml ke 60 pieces de dijiye.", "Theek hai, Parachute Advansed Aloe Vera 200 ml ke 38 pieces book kar do."] },
-        CS14: { r: 'R005', turns: ["Parachute 500 ml ke 10 pieces likh lo.", "Nahi, bas itna hi chahiye."] },
-        CS15: { r: 'R003', turns: ["Wrong number, this is not Friends Provisions."] },
-        CS16: { r: 'R003', turns: ["Please do not call again, remove my number from your calling list."] },
-        CS17: { r: 'R003', turns: ["Parachute 500 ml ke 10 pieces de do.", "Nahi, bas itna hi.", "Wait, make it 14 pieces of Parachute 500 ml instead of 10.", "Haan, confirm kar dijiye."] },
-        CS18: { r: 'R003', turns: ["Parachute ... [unclear]"], lowAsr: true },
-        CS19: { r: 'R003', turns: ["We are fully stocked up right now, and a competitor promotion is giving an extra 8% margin scheme."] }
-      };
-
-      const sc = SCENARIO_SCRIPTS[code];
+      if (BUSY) { toast('A scenario is already running'); return; }
+      const sc = SCENARIOS[code];
       if (!sc) return;
-      sel.value = sc.r;
-      await onRetailerChange();
-      await startOutboundCall();
-      for (const turnText of sc.turns) {
-        await delay(300);
-        await sendRetailerTurn(Boolean(sc.lowAsr), turnText);
+      BUSY = true;
+      try {
+        showPage('live');
+        if (window.speechSynthesis) window.speechSynthesis.cancel();
+        CURRENT_SESSION_ID = null;
+        CURRENT_STATE = null;
+        $('retailerSelect').value = sc.r;
+        if (sc.sharma) { $('chkDemoOverride').checked = true; $('chkSharmaMode').checked = true; }
+        await onRetailerChange();
+        await startOutboundCall();
+        for (const turn of sc.turns) {
+          await delay(450);
+          await sendRetailerTurn(Boolean(sc.lowAsr), turn);
+        }
+      } finally {
+        BUSY = false;
       }
     }
 
-    // =========================================================================
-    // MODALS: GEMINI API KEY & 22-SCENARIO AUTOMATED VERIFICATION SUITE
-    // =========================================================================
-    function openKeyModal() {
-      document.getElementById('modalTitle').textContent = '🔑 Configure Google Gemini API Key & Model Tier';
-      document.getElementById('modalBody').innerHTML = `
-        <p style="font-size:13px;color:#cbd5e1;line-height:1.5;">
-          Enter your <strong>Google AI Studio / Gemini API Key</strong> and select your target Gemini model.
-          Our model-agnostic adapter uses deterministic Python tools for 100% inventory/pricing accuracy and low-latency Flash models for sub-300ms voice turn-taking.
-        </p>
-        <label style="font-size:12px;color:var(--muted);">Select Gemini Model:</label>
-        <select id="geminiModelSelect">
-          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended GA — Sub-300ms Voice Latency & High Quota)</option>
-          <option value="gemini-3-flash-preview">gemini-3-flash-preview (Newest Gen Flash Preview)</option>
-          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-Low Cost for 5-Lakh Scale)</option>
-          <option value="gemini-2.5-pro">gemini-2.5-pro (Heavy Reasoning — Higher Voice Latency)</option>
-        </select>
-        <label style="font-size:12px;color:var(--muted);margin-top:4px;">Gemini API Key:</label>
-        <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." />
-        <div style="display:flex;gap:10px;margin-top:8px;">
-          <button class="btn-primary" onclick="saveGeminiKey()">Save & Activate</button>
-          <button onclick="closeModal()">Cancel</button>
-        </div>
-      `;
-      document.getElementById('modalBackdrop').style.display = 'flex';
+    // ---------------------------------------------------------------- Test suite
+    async function runAllAutomatedTests() {
+      const btn = $('btnRunTests');
+      btn.disabled = true;
+      btn.textContent = 'Running…';
+      $('testResults').innerHTML = '<div class="card" style="padding:28px;text-align:center;color:var(--muted)">Running all scenarios…</div>';
+      try {
+        const res = await fetch('/api/run_tests');
+        const data = await res.json();
+        const rows = [];
+        (data.output || '').split('\n').forEach(line => {
+          const m = line.match(/^\s*([A-Z0-9_-]+)\s*\|\s*(.+?)\s*\|\s*(PASS|FAIL)\s*\|\s*(.*)$/);
+          if (m) rows.push({ id: m[1], name: m[2], status: m[3], detail: m[4] });
+        });
+        const passed = rows.filter(r => r.status === 'PASS').length;
+        $('testResults').innerHTML = `
+          <div class="test-summary">
+            <div class="kpi"><div class="label">Result</div><div class="value" style="color:${data.passed ? 'var(--ok)' : 'var(--err)'}">${data.passed ? 'All passed' : 'Failures'}</div></div>
+            <div class="kpi"><div class="label">Passed</div><div class="value">${passed} / ${rows.length}</div></div>
+          </div>
+          <div class="card table-wrap">
+            <table class="tbl">
+              <thead><tr><th>ID</th><th>Scenario</th><th>Status</th><th>What was verified</th></tr></thead>
+              <tbody>${rows.map(r => `<tr>
+                <td class="mono" style="white-space:nowrap">${esc(r.id)}</td>
+                <td>${esc(r.name)}</td>
+                <td><span class="badge ${r.status === 'PASS' ? 'ok' : 'err'}">${r.status}</span></td>
+                <td class="muted">${esc(r.detail)}</td></tr>`).join('')}</tbody>
+            </table>
+          </div>
+          <details class="collapsible" style="margin-top:12px">
+            <summary><span>Raw output</span><svg class="chev"><use href="#i-chev"/></svg></summary>
+            <pre class="code" style="max-height:420px">${esc(data.output)}</pre>
+          </details>`;
+      } catch (e) {
+        $('testResults').innerHTML = `<div class="card" style="padding:20px;color:var(--err)">Could not run tests: ${esc(e.message)}</div>`;
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<svg><use href="#i-play"/></svg>Run all tests';
+      }
     }
+
+    // ---------------------------------------------------------------- Gemini settings
+    function openKeyModal() {
+      $('modalBackdrop').classList.add('open');
+      setTimeout(() => $('geminiKeyInput').focus(), 50);
+    }
+    function closeModal() { $('modalBackdrop').classList.remove('open'); }
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
     async function saveGeminiKey() {
-      const k = document.getElementById('geminiKeyInput').value.trim();
-      const m = document.getElementById('geminiModelSelect').value;
       const res = await fetch('/api/set_gemini_key', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ api_key: k, model: m })
+        body: JSON.stringify({ api_key: $('geminiKeyInput').value.trim(), model: $('geminiModelSelect').value })
       });
       const data = await res.json();
       updateGeminiBadge(data.gemini_configured);
+      $('geminiKeyInput').value = '';
       closeModal();
-    }
-
-    async function runAllAutomatedTests() {
-      document.getElementById('modalTitle').textContent = '✅ Automated Verification Suite (All 19 Call_Scenarios + Part D + Custom Features)';
-      document.getElementById('modalBody').innerHTML = `<div style="padding:20px;text-align:center;">⏳ Running 22 automated end-to-end test scenarios...</div>`;
-      document.getElementById('modalBackdrop').style.display = 'flex';
-
-      const res = await fetch('/api/run_tests');
-      const data = await res.json();
-      document.getElementById('modalBody').innerHTML = `
-        <div class="alert-box ${data.passed ? 'alert-info' : 'alert-dnc'}" style="margin-bottom:8px;">
-          <strong>${data.passed ? '🎉 ALL 22/22 SCENARIOS PASSED (100%)' : '⚠️ Check test output below'}</strong>
-        </div>
-        <pre class="code-block" style="max-height:480px;color:#a7f3d0;font-size:12px;">${data.output}</pre>
-      `;
-    }
-
-    function closeModal() {
-      document.getElementById('modalBackdrop').style.display = 'none';
+      toast(data.gemini_configured ? `Gemini active (${data.gemini_model})` : 'Gemini disabled; using deterministic mode');
     }
 
     window.addEventListener('DOMContentLoaded', initApp);

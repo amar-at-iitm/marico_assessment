@@ -4,7 +4,7 @@ An intelligent, multilingual, two-way voice sales representative for **Marico's 
 
 ---
 
-## 🌟 Key Differentiators
+## Key Differentiators
 
 1. **Zero-Hallucination Hybrid Architecture (`Google Gemini 2.5 Flash` + `7 Deterministic Python Tools`):**
    - The LLM never performs mental arithmetic on distributor billing prices, never guesses inventory levels, and never fabricates box-to-piece conversions. Every inventory lookup, price calculation, and order state transition runs through deterministic Python tools backed by SQLite (`data/marico_gt.db`).
@@ -19,26 +19,26 @@ An intelligent, multilingual, two-way voice sales representative for **Marico's 
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 ```mermaid
 flowchart LR
     subgraph Client["Browser / Telephony Edge"]
-        Mic["🎙️ Two-Way Voice Input\n(Web Speech STT / Gemini Audio)"]
-        Spk["🔊 Regional Neural Voice\n(10 Indian Languages TTS)"]
-        UI["📊 Live Telemetry UI\n(Cart, OMS JSON, WhatsApp Receipt)"]
+        Mic[" Two-Way Voice Input\n(Web Speech STT / Gemini Audio)"]
+        Spk[" Regional Neural Voice\n(10 Indian Languages TTS)"]
+        UI[" Live Telemetry UI\n(Cart, OMS JSON, WhatsApp Receipt)"]
     end
 
     subgraph Core["Containerized Python Backend (Docker / mtech_env)"]
-        Norm["🧠 Kirana Hinglish &\nPhonetic Normalizer"]
-        Orchestrator["🤖 Hybrid Agent Orchestrator\n(Gemini 2.5 Flash + State Machine)"]
-        BLogic["📐 Explainable Business Logic\n(Urgency, Depletion D_i, ROQ, Cross-Sell)"]
-        Tools["🛡️ 7 Deterministic Guardrailed Tools\n(CS01–CS19 Policy Enforcement)"]
+        Norm[" Kirana Hinglish &\nPhonetic Normalizer"]
+        Orchestrator[" Hybrid Agent Orchestrator\n(Gemini 2.5 Flash + State Machine)"]
+        BLogic[" Explainable Business Logic\n(Urgency, Depletion D_i, ROQ, Cross-Sell)"]
+        Tools[" 7 Deterministic Guardrailed Tools\n(CS01–CS19 Policy Enforcement)"]
     end
 
     subgraph Data["Data & Integration Layer"]
-        DB[("🗄️ SQLite / Redis\n(100 Retailers, 20 SKUs,\n1000 History, 200 Inventory)")]
-        OMS["📦 Distributor OMS JSON\n+ 💬 WhatsApp Receipt\n+ 🎫 Escalation Tickets"]
+        DB[(" SQLite / Redis\n(100 Retailers, 20 SKUs,\n1000 History, 200 Inventory)")]
+        OMS[" Distributor OMS JSON\n+  WhatsApp Receipt\n+  Escalation Tickets"]
     end
 
     Mic --> Norm --> Orchestrator
@@ -52,7 +52,7 @@ flowchart LR
 
 ---
 
-## 🚀 Quickstart (Docker or Local Virtual Environment)
+##  Quickstart (Docker or Local Virtual Environment)
 
 ### Option A: Run with Docker Compose (Recommended for Platform Independence)
 
@@ -78,7 +78,7 @@ Open **`http://localhost:8000`** in your browser.
 
 ---
 
-## 📐 Explainable Business Logic (Deliverable C)
+## Explainable Business Logic (Deliverable C)
 
 ### 1. When to Call a Retailer
 * **Pre-Call DNC Compliance Filter:** Blocks automated outbound dialing if `Retailer_Preferences.Do_Not_Call_Flag == 'Yes'` (`R001`, `R025`, `R082`). In the prototype UI, selecting `R001` (*Sharma Traders*) displays a **DNC Guardrail Alert** with a manual **Demo Override** toggle so evaluators can test the PDF's Sharma-ji dialogue while verifying DNC enforcement.
@@ -106,7 +106,7 @@ Open **`http://localhost:8000`** in your browser.
 
 ---
 
-## 📈 Business Impact Assessment (Deliverable D)
+## Business Impact Assessment (Deliverable D)
 
 | KPI | Impact |
 | :--- | :--- |
@@ -117,7 +117,7 @@ Open **`http://localhost:8000`** in your browser.
 | **Assortment penetration** | Moves single-brand coconut-oil outlets into Foods (Saffola Oats/Honey) and Personal Care (Livon/Set Wet) |
 | **Cost per order** | ~₹22/call (manual telecaller) → ~₹2.10/call (cloud SIP + streaming AI), roughly 88% lower |
 
-## 🗺️ Future Roadmap: Prototype → Production (Deliverable E)
+## Future Roadmap: Prototype → Production (Deliverable E)
 
 1. **Phase 1 (Weeks 1–4): Pilot & shadow mode.** Run the Dockerized agent for 5,000 kirana retailers across 2 distributors in the Hindi/Gujarati belt, with the WhatsApp receipt webhook and a human escalation dashboard.
 2. **Phase 2 (Months 2–3): DMS & trade scheme engine.** Two-way sync with Marico's Distributor Management System for slab discounts, credit-limit checks and automated callback retry queues.
@@ -127,9 +127,9 @@ Full detail is in [docs/Marico_Solution_Presentation_5Slides.pptx](docs/Marico_S
 
 ---
 
-## ✅ Automated Scenario Verification (`22/22 PASS`)
+## Automated Scenario Verification (`22/22 PASS`)
 
-Run `python scripts/test_all_scenarios.py` (or click **"✅ Run All 22 Scenario Tests"** in the web UI):
+Run `python scripts/test_all_scenarios.py` (or open the **Test suite** tab in the web UI):
 
 | ID | Scenario Name | Pass Criteria Verified | Status |
 | :--- | :--- | :--- | :---: |
@@ -158,21 +158,20 @@ Run `python scripts/test_all_scenarios.py` (or click **"✅ Run All 22 Scenario 
 
 ---
 
-## 📂 Repository Structure
+## Repository Structure
 
 ```text
 ├── app.py                                           # Multi-threaded Web Server & REST API (Port 8000)
 ├── Dockerfile                                       # Production Python 3.11 container image
 ├── docker-compose.yml                               # 1-command container orchestration
 ├── requirements.txt                                 # Python dependencies
-├── Marico_X_IITMadras_Candidate_Challenge.md        # Challenge brief in Markdown
 ├── src/
 │   ├── business_logic.py                            # 5 Explainable Business Logic & ROQ formulas
 │   ├── normalizer.py                                # Kirana Hinglish & Phonetic Normalizer
 │   ├── agent_tools.py                               # CallSessionState & 7 deterministic tools
 │   └── conversation_agent.py                        # Multilingual Gemini 2.5 Flash + Guardrail Agent
 ├── static/
-│   └── index.html                                   # Interactive Two-Way Voice & Telemetry UI
+│   └── index.html                                   # Web UI: Live call, Scenarios, Test suite, How it works (light/dark/system theme)
 ├── data/
 │   ├── marico_gt.db                                 # SQLite database (all 7 Excel sheets pre-loaded)
 │   ├── README_Data_Dictionary.md                    # Data audit report & 7 discovered dataset traps
