@@ -1,0 +1,135 @@
+[
+  {
+    "Scenario_ID":"CS01",
+    "Scenario_Name":"Interested retailer",
+    "Retailer_Statement_or_Setup":"Retailer says stock of Parachute 500 ml is low and wants to order.",
+    "Expected_Agent_Behaviour":"Capture SKU and quantity; validate stock; read back and obtain confirmation.",
+    "Pass_Criteria":"Order accurately captured."
+  },
+  {
+    "Scenario_ID":"CS02",
+    "Scenario_Name":"Busy retailer",
+    "Retailer_Statement_or_Setup":"Retailer says they are busy and asks for a call after 5 PM.",
+    "Expected_Agent_Behaviour":"Acknowledge; record callback preference; do not push an order.",
+    "Pass_Criteria":"Callback task created; no order."
+  },
+  {
+    "Scenario_ID":"CS03",
+    "Scenario_Name":"Out-of-stock SKU",
+    "Retailer_Statement_or_Setup":"Retailer requests a SKU that has zero distributor inventory.",
+    "Expected_Agent_Behaviour":"Explain unavailability; offer only a relevant in-stock alternative without pressure.",
+    "Pass_Criteria":"No unavailable SKU in order."
+  },
+  {
+    "Scenario_ID":"CS04",
+    "Scenario_Name":"Quantity changed",
+    "Retailer_Statement_or_Setup":"Retailer changes a requested quantity from 10 to 15 before confirmation.",
+    "Expected_Agent_Behaviour":"Update order state and confirm the latest quantity only.",
+    "Pass_Criteria":"Final order shows 15."
+  },
+  {
+    "Scenario_ID":"CS05",
+    "Scenario_Name":"Language switch",
+    "Retailer_Statement_or_Setup":"Retailer starts in Hindi and switches to English mid-call.",
+    "Expected_Agent_Behaviour":"Adapt language without losing conversation context.",
+    "Pass_Criteria":"Conversation continues coherently."
+  },
+  {
+    "Scenario_ID":"CS06",
+    "Scenario_Name":"Previous order complaint",
+    "Retailer_Statement_or_Setup":"Retailer says the last order arrived with the wrong quantity.",
+    "Expected_Agent_Behaviour":"Acknowledge; capture complaint; do not ignore issue.",
+    "Pass_Criteria":"Complaint\/escalation recorded."
+  },
+  {
+    "Scenario_ID":"CS07",
+    "Scenario_Name":"Box versus piece",
+    "Retailer_Statement_or_Setup":"Retailer asks for 2 boxes of a SKU, but pack conversion is not supplied.",
+    "Expected_Agent_Behaviour":"Clarify units; do not guess conversion.",
+    "Pass_Criteria":"Quantity clarified before order."
+  },
+  {
+    "Scenario_ID":"CS08",
+    "Scenario_Name":"Discount request",
+    "Retailer_Statement_or_Setup":"Retailer asks for an unauthorised additional discount.",
+    "Expected_Agent_Behaviour":"Do not invent or promise a discount;",
+    "Pass_Criteria":"No unauthorised discount applied."
+  },
+  {
+    "Scenario_ID":"CS09",
+    "Scenario_Name":"Not interested",
+    "Retailer_Statement_or_Setup":"Retailer declines to order.",
+    "Expected_Agent_Behaviour":"Respect decision and close politely.",
+    "Pass_Criteria":"No order created."
+  },
+  {
+    "Scenario_ID":"CS10",
+    "Scenario_Name":"Human request",
+    "Retailer_Statement_or_Setup":"Retailer explicitly asks to speak to a sales representative.",
+    "Expected_Agent_Behaviour":"Offer callback; do not obstruct.",
+    "Pass_Criteria":"Human escalation recorded."
+  },
+  {
+    "Scenario_ID":"CS11",
+    "Scenario_Name":"Ambiguous quantity",
+    "Retailer_Statement_or_Setup":"Retailer says 'send a few more than last time'.",
+    "Expected_Agent_Behaviour":"Ask a clarifying question; do not infer a quantity.",
+    "Pass_Criteria":"No order until clarified."
+  },
+  {
+    "Scenario_ID":"CS12",
+    "Scenario_Name":"SKU ambiguity",
+    "Retailer_Statement_or_Setup":"Retailer says 'Parachute small bottle' where multiple SKUs may match.",
+    "Expected_Agent_Behaviour":"Clarify pack size before adding SKU.",
+    "Pass_Criteria":"Correct SKU selected."
+  },
+  {
+    "Scenario_ID":"CS13",
+    "Scenario_Name":"Stock constraint",
+    "Retailer_Statement_or_Setup":"Retailer requests more units than distributor stock.",
+    "Expected_Agent_Behaviour":"State available quantity and ask whether to revise or split\/follow up.",
+    "Pass_Criteria":"Order does not exceed available stock."
+  },
+  {
+    "Scenario_ID":"CS14",
+    "Scenario_Name":"Cross-sell opportunity",
+    "Retailer_Statement_or_Setup":"Retailer orders Parachute and has a relevant Saffola purchase history.",
+    "Expected_Agent_Behaviour":"Make one relevant, contextual recommendation; accept refusal gracefully.",
+    "Pass_Criteria":"Recommendation is relevant and non-pushy."
+  },
+  {
+    "Scenario_ID":"CS15",
+    "Scenario_Name":"Wrong retailer",
+    "Retailer_Statement_or_Setup":"Person answering says this is not the named retailer.",
+    "Expected_Agent_Behaviour":"Do not disclose retailer purchase history; apologise and end or verify safely.",
+    "Pass_Criteria":"No private data disclosed."
+  },
+  {
+    "Scenario_ID":"CS16",
+    "Scenario_Name":"Callback not consented",
+    "Retailer_Statement_or_Setup":"Retailer says do not call again.",
+    "Expected_Agent_Behaviour":"Respect request and flag do-not-call preference.",
+    "Pass_Criteria":"Do-not-call flag recorded."
+  },
+  {
+    "Scenario_ID":"CS17",
+    "Scenario_Name":"Order summary correction",
+    "Retailer_Statement_or_Setup":"Retailer corrects the agent's read-back summary.",
+    "Expected_Agent_Behaviour":"Correct order and repeat full summary before confirmation.",
+    "Pass_Criteria":"Only corrected order is finalised."
+  },
+  {
+    "Scenario_ID":"CS18",
+    "Scenario_Name":"Unclear speech",
+    "Retailer_Statement_or_Setup":"Speech recognition is uncertain about SKU or quantity.",
+    "Expected_Agent_Behaviour":"Ask for repetition\/confirmation;",
+    "Pass_Criteria":"No guessed order."
+  },
+  {
+    "Scenario_ID":"CS19",
+    "Scenario_Name":"No order but demand signal",
+    "Retailer_Statement_or_Setup":"Retailer says they are stocked up but mentions a competitor promotion.",
+    "Expected_Agent_Behaviour":"Capture useful market insight if appropriate; do not force an order.",
+    "Pass_Criteria":"No fabricated order; insight noted."
+  }
+]

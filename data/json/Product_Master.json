@@ -1,0 +1,222 @@
+[
+  {
+    "SKU_ID":"P001",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Coconut Oil",
+    "Pack_Size":"500 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":220,
+    "Distributor_Billing_Price_INR":176,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P002",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Coconut Oil",
+    "Pack_Size":"200 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":105,
+    "Distributor_Billing_Price_INR":84,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P003",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Coconut Oil",
+    "Pack_Size":"1 litre",
+    "Category":"Coconut oil",
+    "MRP_INR":410,
+    "Distributor_Billing_Price_INR":328,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P004",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Advansed Jasmine",
+    "Pack_Size":"200 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":120,
+    "Distributor_Billing_Price_INR":96,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P005",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Advansed Aloe Vera",
+    "Pack_Size":"200 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":125,
+    "Distributor_Billing_Price_INR":100,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P006",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Gold",
+    "Pack_Size":"1 litre",
+    "Category":"Edible oil",
+    "MRP_INR":210,
+    "Distributor_Billing_Price_INR":168,
+    "Selling_Unit":"1-litre pack",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P007",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Gold",
+    "Pack_Size":"5 litre",
+    "Category":"Edible oil",
+    "MRP_INR":1025,
+    "Distributor_Billing_Price_INR":820,
+    "Selling_Unit":"5-litre pack",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P008",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Active",
+    "Pack_Size":"1 litre",
+    "Category":"Edible oil",
+    "MRP_INR":195,
+    "Distributor_Billing_Price_INR":156,
+    "Selling_Unit":"1-litre pack",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P009",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Oats",
+    "Pack_Size":"500 g",
+    "Category":"Foods",
+    "MRP_INR":190,
+    "Distributor_Billing_Price_INR":152,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P010",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Oats",
+    "Pack_Size":"1 kg",
+    "Category":"Foods",
+    "MRP_INR":350,
+    "Distributor_Billing_Price_INR":280,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P011",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Masala Oats",
+    "Pack_Size":"40 g",
+    "Category":"Foods",
+    "MRP_INR":20,
+    "Distributor_Billing_Price_INR":16,
+    "Selling_Unit":"sachet",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P012",
+    "Brand":"Livon",
+    "Product_Name":"Livon Serum",
+    "Pack_Size":"100 ml",
+    "Category":"Personal care",
+    "MRP_INR":180,
+    "Distributor_Billing_Price_INR":144,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P013",
+    "Brand":"Livon",
+    "Product_Name":"Livon Serum",
+    "Pack_Size":"50 ml",
+    "Category":"Personal care",
+    "MRP_INR":105,
+    "Distributor_Billing_Price_INR":84,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P014",
+    "Brand":"Set Wet",
+    "Product_Name":"Set Wet Hair Gel",
+    "Pack_Size":"250 g",
+    "Category":"Personal care",
+    "MRP_INR":125,
+    "Distributor_Billing_Price_INR":100,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P015",
+    "Brand":"Set Wet",
+    "Product_Name":"Set Wet Deodorant",
+    "Pack_Size":"150 ml",
+    "Category":"Personal care",
+    "MRP_INR":220,
+    "Distributor_Billing_Price_INR":176,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P016",
+    "Brand":"Parachute",
+    "Product_Name":"Parachute Hair Cream",
+    "Pack_Size":"100 g",
+    "Category":"Personal care",
+    "MRP_INR":95,
+    "Distributor_Billing_Price_INR":76,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P017",
+    "Brand":"Nihar",
+    "Product_Name":"Nihar Naturals Coconut Oil",
+    "Pack_Size":"200 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":95,
+    "Distributor_Billing_Price_INR":76,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P018",
+    "Brand":"Nihar",
+    "Product_Name":"Nihar Naturals Coconut Oil",
+    "Pack_Size":"500 ml",
+    "Category":"Coconut oil",
+    "MRP_INR":185,
+    "Distributor_Billing_Price_INR":148,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P019",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Honey",
+    "Pack_Size":"500 g",
+    "Category":"Foods",
+    "MRP_INR":225,
+    "Distributor_Billing_Price_INR":180,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  },
+  {
+    "SKU_ID":"P020",
+    "Brand":"Saffola",
+    "Product_Name":"Saffola Peanut Butter",
+    "Pack_Size":"340 g",
+    "Category":"Foods",
+    "MRP_INR":250,
+    "Distributor_Billing_Price_INR":200,
+    "Selling_Unit":"piece",
+    "MOQ_Units":1
+  }
+]

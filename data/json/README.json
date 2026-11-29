@@ -1,0 +1,38 @@
+[
+  {
+    "SYNTHETIC DATA PACK":"Purpose",
+    "col_1":"Fictional data for the Marico AI telecalling build challenge. Not actual Marico data."
+  },
+  {
+    "SYNTHETIC DATA PACK":"How to use",
+    "col_1":"Use the Retailer_Master, Product_Master, Purchase_History, Distributor_Inventory and Retailer_Preferences sheets to build a retailer-aware voice agent."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Order rule",
+    "col_1":"The agent must check distributor inventory, confirm SKU\/pack\/quantity, calculate the order value using distributor billing price, and obtain explicit retailer confirmation before creating an order."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Unit rule",
+    "col_1":"Quantities in Purchase_History and Distributor_Inventory are expressed in sellable units unless otherwise stated. Saffola Gold is represented as 1-litre packs; 10 litres = 10 units."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Inventory rule",
+    "col_1":"Available_Stock is the current synthetic stock snapshot. Do not recommend or accept a quantity greater than available stock."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Pricing rule",
+    "col_1":"Distributor_Billing_Price is the illustrative price used for order-value calculations. MRP is provided for reference only."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Contact rule",
+    "col_1":"Phone numbers are synthetic placeholders. "
+  },
+  {
+    "SYNTHETIC DATA PACK":"Records",
+    "col_1":"100 retailers; 20 SKUs; 1,000 purchase-history rows; 100 distributor-SKU inventory rows; 100 preference rows; 20 test scenarios."
+  },
+  {
+    "SYNTHETIC DATA PACK":"Important",
+    "col_1":"All names, phone numbers, prices, purchase records and inventory levels in this workbook are fictional and illustrative."
+  }
+]

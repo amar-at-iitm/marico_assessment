@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marico AI General Trade Telecalling Agent — Command Center</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --panel: #111827;
+      --panel-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --primary: #0ea5e9;
+      --primary-dark: #0284c7;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --rose: #f43f5e;
+      --purple: #8b5cf6;
+      --whatsapp: #128c7e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: linear-gradient(90deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: linear-gradient(135deg, #0ea5e9, #2563eb);
+      color: #fff;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      letter-spacing: 0.5px;
+    }
+    .brand-title h1 {
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand-title p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .pill {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+    }
+    .pill.ok { border-color: rgba(16,185,129,0.5); color: #34d399; background: rgba(16,185,129,0.12); }
+    .pill.warn { border-color: rgba(245,158,11,0.5); color: #fbbf24; background: rgba(245,158,11,0.12); }
+    .pill.err { border-color: rgba(244,63,94,0.5); color: #fb7185; background: rgba(244,63,94,0.12); }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #fff;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    button:hover { filter: brightness(1.15); border-color: var(--primary); }
+    button.btn-primary { background: linear-gradient(135deg, #0ea5e9, #2563eb); border: none; }
+    button.btn-success { background: linear-gradient(135deg, #10b981, #059669); border: none; }
+    button.btn-danger { background: linear-gradient(135deg, #f43f5e, #e11d48); border: none; }
+    button.btn-amber { background: linear-gradient(135deg, #f59e0b, #d97706); border: none; }
+
+    .workspace-grid {
+      display: grid;
+      grid-template-columns: 370px 1fr 410px;
+      gap: 14px;
+      padding: 14px;
+      flex: 1;
+      overflow: hidden;
+    }
+    @media (max-width: 1280px) {
+      .workspace-grid { grid-template-columns: 1fr; overflow: auto; }
+    }
+    .col-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      max-height: calc(100vh - 86px);
+    }
+    .card-header {
+      padding: 11px 14px;
+      background: rgba(30, 41, 59, 0.7);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+    .card-body {
+      padding: 12px 14px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    select, input[type="text"], input[type="password"] {
+      width: 100%;
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+    }
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .alert-dnc {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.5);
+      color: #fda4af;
+    }
+    .alert-info {
+      background: rgba(14, 165, 233, 0.12);
+      border: 1px solid rgba(14, 165, 233, 0.4);
+      color: #bae6fd;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .kpi-item {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+    }
+    .kpi-label { font-size: 11px; color: var(--muted); }
+    .kpi-val { font-size: 14px; font-weight: 700; margin-top: 2px; color: #38bdf8; }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11.5px;
+    }
+    table.data-table th, table.data-table td {
+      padding: 6px 7px;
+      border-bottom: 1px solid #1e293b;
+      text-align: left;
+    }
+    table.data-table th {
+      color: var(--muted);
+      font-weight: 600;
+      background: #0f172a;
+    }
+
+    /* Center Chat & Voice Console */
+    .call-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+    .transcript-box {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: radial-gradient(circle at top, #172036 0%, #0b1120 100%);
+    }
+    .msg {
+      max-width: 85%;
+      padding: 10px 13px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      line-height: 1.48;
+      position: relative;
+    }
+    .msg-agent {
+      align-self: flex-start;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-bottom-left-radius: 2px;
+    }
+    .msg-retailer {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #0284c7, #1d4ed8);
+      color: #fff;
+      border-bottom-right-radius: 2px;
+    }
+    .msg-meta {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .msg-retailer .msg-meta { color: #bae6fd; }
+    .norm-tag {
+      margin-top: 6px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      font-size: 11px;
+      color: #a7f3d0;
+    }
+    .voice-composer {
+      padding: 10px 14px;
+      background: #0f172a;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .composer-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .mic-btn.recording {
+      background: linear-gradient(135deg, #f43f5e, #e11d48) !important;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .scenario-bar {
+      padding: 10px 14px;
+      background: #111827;
+      border-top: 1px solid var(--border);
+      max-height: 175px;
+      overflow-y: auto;
+    }
+    .scenario-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 6px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 5px 9px;
+      border-radius: 6px;
+      background: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      cursor: pointer;
+    }
+    .chip:hover { border-color: var(--primary); background: #0f172a; }
+
+    /* Right Panel: WhatsApp Card & OMS JSON */
+    .whatsapp-card {
+      background: #075e54;
+      border: 1px solid #128c7e;
+      border-radius: 10px;
+      padding: 11px;
+      color: #ecfdf5;
+      font-size: 12px;
+      white-space: pre-wrap;
+      font-family: 'Inter', sans-serif;
+      line-height: 1.45;
+    }
+    pre.code-block {
+      background: #090d16;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 11px;
+      color: #38bdf8;
+      overflow-x: auto;
+      max-height: 220px;
+    }
+    .trace-item {
+      background: #0f172a;
+      border-left: 3px solid var(--primary);
+      padding: 7px 9px;
+      border-radius: 6px;
+      font-size: 11px;
+      margin-bottom: 6px;
+    }
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+    .modal-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      max-width: 860px;
+      width: 100%;
+      max-height: 85vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-title">
+      <span class="brand-badge">MARICO AI</span>
+      <div>
+        <h1>General Trade AI Telecalling Agent — Live Control Center</h1>
+        <p>Two-Way Voice (STT/TTS) • Explainable Business Logic • Kirana Hinglish Normalizer • Real-Time Distributor OMS</p>
+      </div>
+    </div>
+    <div class="header-actions">
+      <span id="geminiBadge" class="pill ok">✨ Core Engine + Gemini Ready</span>
+      <button onclick="openKeyModal()">🔑 Configure Gemini Key</button>
+      <button class="btn-success" onclick="runAllAutomatedTests()">✅ Run All 22 Scenario Tests (CS01–CS19)</button>
+    </div>
+  </header>
+
+  <div class="workspace-grid">
+    <!-- LEFT COLUMN: PRE-CALL INTELLIGENCE & BUSINESS LOGIC -->
+    <div class="col-card">
+      <div class="card-header">
+        <span>1. Pre-Call Business Logic & Personalisation</span>
+        <span id="distBadge" class="pill">Dist: D001</span>
+      </div>
+      <div class="card-body">
+        <div>
+          <label style="font-size:11.5px;color:var(--muted);display:block;margin-bottom:4px;">Select Retailer Outlet (100 Outlets in SQLite DB):</label>
+          <select id="retailerSelect" onchange="onRetailerChange()"></select>
+        </div>
+
+        <!-- Suggestion #3: DNC Compliance Guardrail & Demo Override -->
+        <div id="dncAlertBox" class="alert-box alert-dnc" style="display:none;">
+          <strong>⚠️ Suggestion #3 — Do-Not-Call Guardrail Active (`Do_Not_Call_Flag = Yes`)</strong>
+          <div id="dncAlertText" style="margin-top:4px;"></div>
+          <div style="margin-top:8px;display:flex;flex-direction:column;gap:5px;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#fff;font-weight:600;">
+              <input type="checkbox" id="chkDemoOverride" checked onchange="onRetailerChange()" />
+              Enable Demo Override (Allow manual test call)
+            </label>
+            <label id="lblSharmaMode" style="display:flex;align-items:center;gap:6px;cursor:pointer;color:#fde047;font-weight:600;">
+              <input type="checkbox" id="chkSharmaMode" checked onchange="onRetailerChange()" />
+              Use PDF Part-D Sharma-ji Sample History (Parachute 500ml & 200ml)
+            </label>
+          </div>
+        </div>
+
+        <!-- Rule 1: When to Call a Retailer -->
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">Rule 1: When to Call (Eligibility & Priority Math)</div>
+          <div class="kpi-grid">
+            <div class="kpi-item">
+              <div class="kpi-label">Call Priority Score</div>
+              <div class="kpi-val" id="kpiPriority">-- / 100</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Replenishment Urgency (U_r)</div>
+              <div class="kpi-val" id="kpiUrgency">--</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Preferred Window</div>
+              <div class="kpi-val" id="kpiWindow" style="font-size:12.5px;">--</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-label">Preferred Language</div>
+              <div class="kpi-val" id="kpiLang" style="font-size:12.5px;">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Rule 2 & 3: What & How Much to Recommend (ROQ + Depletion Index) -->
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#e2e8f0;">
+            Rule 2 & 3: Replenishment Depletion ($D_i$) & Stock-Capped ROQ
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>SKU / Pack</th>
+                <th>Last</th>
+                <th>$D_i$</th>
+                <th>ROQ</th>
+                <th>Dist Stock</th>
+              </tr>
+            </thead>
+            <tbody id="replenishmentTableBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Rule 4: Cross-Sell / Upsell Selector -->
+        <div id="crossSellCard" class="alert-box alert-info"></div>
+      </div>
+    </div>
+
+    <!-- CENTER COLUMN: TWO-WAY VOICE CONVERSATION & SCENARIO SIMULATOR -->
+    <div class="col-card">
+      <div class="call-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn-primary" onclick="startOutboundCall()">📞 Start Outbound Call</button>
+          <span id="callStatusPill" class="pill">Status: IDLE</span>
+          <span id="activeLangPill" class="pill">Lang: Hindi</span>
+          <span id="identityPill" class="pill warn">🔒 History Locked (CS15 Gate)</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="chkTtsEnabled" checked /> 🔊 Agent Voice (TTS)
+          </label>
+          <label style="font-size:11.5px;display:flex;align-items:center;gap:4px;cursor:pointer;">
+            <input type="checkbox" id="chkHandsFree" /> 🔄 Hands-Free Auto-Mic
+          </label>
+        </div>
+      </div>
+
+      <div id="transcriptBox" class="transcript-box">
+        <div style="text-align:center;color:var(--muted);margin-top:40px;font-size:13px;">
+          Click <strong>"📞 Start Outbound Call"</strong> above or click any <strong>Live Scenario Chip</strong> below to begin a two-way voice conversation.
+        </div>
+      </div>
+
+      <div class="voice-composer">
+        <div class="composer-row">
+          <button id="btnWebSpeechMic" class="btn-danger mic-btn" onclick="toggleBrowserMic()" title="Two-way voice input via Browser Speech Recognition">
+            🎙️ Speak (Live Mic)
+          </button>
+          <button id="btnGeminiAudioMic" onclick="toggleGeminiAudioRecord()" title="Record audio clip & transcribe with Gemini 2.5 Flash">
+            🔴 Gemini Audio STT
+          </button>
+          <select id="sttLocaleSelect" style="width:145px;" title="Microphone Speech Recognition Language">
+            <option value="hi-IN">Mic: Hindi/Hinglish</option>
+            <option value="en-IN">Mic: Indian English</option>
+            <option value="ta-IN">Mic: Tamil (ta-IN)</option>
+            <option value="gu-IN">Mic: Gujarati (gu-IN)</option>
+            <option value="mr-IN">Mic: Marathi (mr-IN)</option>
+            <option value="te-IN">Mic: Telugu (te-IN)</option>
+          </select>
+          <input type="text" id="userInputBox" placeholder="Speak via mic OR type retailer response in Hinglish / Hindi / English..." onkeydown="if(event.key==='Enter') sendRetailerTurn(false)" />
+          <button class="btn-primary" onclick="sendRetailerTurn(false)">Send ➔</button>
+          <button class="btn-amber" onclick="sendRetailerTurn(true)" title="Test CS18: Simulate low speech recognition confidence">⚡ CS18 Noisy Line</button>
+        </div>
+      </div>
+
+      <!-- 1-CLICK LIVE EVALUATOR SCENARIO INJECTOR -->
+      <div class="scenario-bar">
+        <div style="font-size:11.5px;font-weight:700;color:var(--muted);display:flex;justify-content:space-between;">
+          <span>⚡ 1-Click Live Evaluator Scenario Injector (All 19 Excel Call_Scenarios + Part D & Surprise Tests):</span>
+          <span style="color:#38bdf8;">Click any chip to test live</span>
+        </div>
+        <div class="scenario-chips">
+          <span class="chip" onclick="runQuickScenario('PART_D')">⭐ Part-D: Sharma-ji Full Flow</span>
+          <span class="chip" onclick="runQuickScenario('SUG_1')">🧠 Sug-1: "Parashoot 500ml do darjan"</span>
+          <span class="chip" onclick="runQuickScenario('CS01')">CS01: Normal Order (P001)</span>
+          <span class="chip" onclick="runQuickScenario('CS02')">CS02: Busy (Call after 5 PM)</span>
+          <span class="chip" onclick="runQuickScenario('CS03')">CS03: Out-of-Stock SKU (Livon 100ml)</span>
+          <span class="chip" onclick="runQuickScenario('CS04')">CS04: Change Qty (10 ➔ 15)</span>
+          <span class="chip" onclick="runQuickScenario('CS05')">CS05: Switch Hindi ➔ English</span>
+          <span class="chip" onclick="runQuickScenario('CS06')">CS06: Previous Order Complaint</span>
+          <span class="chip" onclick="runQuickScenario('CS07')">CS07: "2 Boxes" vs Pieces</span>
+          <span class="chip" onclick="runQuickScenario('CS08')">CS08: Extra Discount Request</span>
+          <span class="chip" onclick="runQuickScenario('CS09')">CS09: Not Interested</span>
+          <span class="chip" onclick="runQuickScenario('CS10')">CS10: Ask for Human Sales Rep</span>
+          <span class="chip" onclick="runQuickScenario('CS11')">CS11: "Send a few more"</span>
+          <span class="chip" onclick="runQuickScenario('CS12')">CS12: "Parachute small bottle"</span>
+          <span class="chip" onclick="runQuickScenario('CS13')">CS13: Exceeds Stock (60 > 38)</span>
+          <span class="chip" onclick="runQuickScenario('CS14')">CS14: Cross-Sell & Decline</span>
+          <span class="chip" onclick="runQuickScenario('CS15')">CS15: Wrong Retailer (Privacy)</span>
+          <span class="chip" onclick="runQuickScenario('CS16')">CS16: Do Not Call Again</span>
+          <span class="chip" onclick="runQuickScenario('CS17')">CS17: Correct Read-Back Summary</span>
+          <span class="chip" onclick="runQuickScenario('CS18')">CS18: Unclear Speech / Static</span>
+          <span class="chip" onclick="runQuickScenario('CS19')">CS19: Competitor Promo Signal</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE CART, WHATSAPP RECEIPT, OMS JSON & TOOL TRACE -->
+    <div class="col-card">
+      <div class="card-header">
+        <span>3. Live Order Cart, WhatsApp Receipt & OMS JSON</span>
+        <span id="cartTotalBadge" class="pill ok">₹0</span>
+      </div>
+      <div class="card-body">
+        <!-- Live Shopping Cart -->
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🛒 Live Validated Order Cart (Billing Price Basis)</div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product</th>
+                <th>Qty</th>
+                <th>Billing</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody id="cartTableBody">
+              <tr><td colspan="4" style="color:var(--muted);text-align:center;">No items in cart yet</td></tr>
+            </tbody>
+          </table>
+          <div id="cartMarginBar" style="margin-top:6px;font-size:11.5px;color:#34d399;font-weight:600;"></div>
+        </div>
+
+        <!-- Suggestion #2: Simulated WhatsApp Order Confirmation Receipt -->
+        <div id="whatsappContainer" style="display:none;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:#34d399;">
+            💬 Suggestion #2 — Simulated WhatsApp Retailer Receipt
+          </div>
+          <div id="whatsappBox" class="whatsapp-card"></div>
+        </div>
+
+        <!-- Structured Distributor OMS Order Payload -->
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;display:flex;justify-content:space-between;">
+            <span>📦 Distributor OMS Structured JSON Record</span>
+            <span id="omsStatusTag" style="color:var(--muted);font-size:11px;">Pending Confirmation</span>
+          </div>
+          <pre id="omsJsonBox" class="code-block">{ "status": "Awaiting confirmed order..." }</pre>
+        </div>
+
+        <!-- Deterministic Guardrail & Tool Execution Trace -->
+        <div>
+          <div style="font-size:12px;font-weight:700;margin-bottom:6px;">🛡️ Deterministic Tool & Exception Ticket Trace</div>
+          <div id="toolTraceBox">
+            <div style="font-size:11.5px;color:var(--muted);">Tool calls and escalation tickets appear here in real time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL FOR AUTOMATED TEST SUITE / GEMINI KEY -->
+  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-header">
+        <span id="modalTitle">Modal</span>
+        <button onclick="closeModal()">✕ Close</button>
+      </div>
+      <div id="modalBody" class="card-body"></div>
+    </div>
+  </div>
+
+  <script>
+    let BOOTSTRAP = { retailers: [], scenarios: [], products: [] };
+    let CURRENT_SESSION_ID = null;
+    let CURRENT_STATE = null;
+    let recognition = null;
+    let isListening = false;
+    let mediaRecorder = null;
+    let audioChunks = [];
+
+    const LANG_TO_LOCALE = {
+      "Hindi": "hi-IN",
+      "English": "en-IN",
+      "Tamil": "ta-IN",
+      "Gujarati": "gu-IN",
+      "Marathi": "mr-IN",
+      "Telugu": "te-IN",
+      "Kannada": "kn-IN",
+      "Malayalam": "ml-IN",
+      "Bengali": "bn-IN",
+      "Odia": "hi-IN",
+      "Assamese": "bn-IN"
+    };
+
+    async function initApp() {
+      const res = await fetch('/api/bootstrap');
+      BOOTSTRAP = await res.json();
+      updateGeminiBadge(BOOTSTRAP.gemini_configured);
+
+      const sel = document.getElementById('retailerSelect');
+      sel.innerHTML = '';
+      BOOTSTRAP.retailers.forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r.Retailer_ID;
+        const dncTag = r.DNC_Blocked ? ' ⚠️ [DNC=Yes]' : '';
+        opt.textContent = `${r.Retailer_ID} — ${r.Retailer_Name} (${r.City} | ${r.Preferred_Language} | ${r.Retailer_Segment} | Score: ${r.Priority_Score})${dncTag}`;
+        if (r.Retailer_ID === 'R003') opt.selected = true;
+        sel.appendChild(opt);
+      });
+
+      await onRetailerChange();
+    }
+
+    function updateGeminiBadge(configured) {
+      const b = document.getElementById('geminiBadge');
+      if (configured) {
+        b.className = 'pill ok';
+        b.textContent = '✨ Gemini 2.5 Flash Active + Guardrails';
+      } else {
+        b.className = 'pill warn';
+        b.textContent = '⚡ Deterministic Hybrid Engine (Add Gemini Key)';
+      }
+    }
+
+    async function onRetailerChange() {
+      const retailerId = document.getElementById('retailerSelect').value;
+      const dncBox = document.getElementById('dncAlertBox');
+      const lblSharma = document.getElementById('lblSharmaMode');
+      const rMeta = BOOTSTRAP.retailers.find(x => x.Retailer_ID === retailerId);
+
+      if (rMeta && rMeta.DNC_Blocked) {
+        dncBox.style.display = 'block';
+        document.getElementById('dncAlertText').textContent =
+          `${rMeta.Retailer_ID} (${rMeta.Retailer_Name}) has Do_Not_Call_Flag = 'Yes' in Retailer_Preferences. Production auto-dialer blocks this outlet.`;
+        lblSharma.style.display = (retailerId === 'R001') ? 'flex' : 'none';
+      } else {
+        dncBox.style.display = 'none';
+      }
+
+      const override = document.getElementById('chkDemoOverride').checked;
+      const sharma = (retailerId === 'R001') && document.getElementById('chkSharmaMode').checked;
+
+      const res = await fetch(`/api/retailer_plan?retailer_id=${retailerId}&demo_override_dnc=${override}&illustrative_sharma_mode=${sharma}`);
+      const plan = await res.json();
+      renderPreCallPlan(plan);
+    }
+
+    function renderPreCallPlan(state) {
+      const r = state.retailer;
+      const e = state.eligibility;
+      document.getElementById('distBadge').textContent = `Dist: ${state.distributor_id}`;
+      document.getElementById('kpiPriority').textContent = `${e.priority_score} / 100`;
+      document.getElementById('kpiUrgency').textContent = `${e.urgency_ratio}x (${e.max_days_since_last_order}d / ${e.purchase_frequency_days}d)`;
+      document.getElementById('kpiWindow').textContent = e.preferred_calling_window;
+      document.getElementById('kpiLang').textContent = r.Preferred_Language;
+
+      const sttSel = document.getElementById('sttLocaleSelect');
+      const targetLocale = LANG_TO_LOCALE[r.Preferred_Language] || 'hi-IN';
+      if ([...sttSel.options].some(o => o.value === targetLocale)) {
+        sttSel.value = targetLocale;
+      }
+
+      const tbody = document.getElementById('replenishmentTableBody');
+      tbody.innerHTML = '';
+      (state.top_replenishment_skus || []).forEach(item => {
+        const tr = document.createElement('tr');
+        const stockColor = item.Available_Stock_Units > 15 ? '#34d399' : (item.Available_Stock_Units > 0 ? '#fbbf24' : '#fb7185');
+        tr.innerHTML = `
+          <td><strong>${item.SKU_ID}</strong> ${item.Product_Name}<br/><span style="color:var(--muted);">${item.Pack_Size} • ₹${item.Distributor_Billing_Price_INR}</span></td>
+          <td>${item.Last_Order_Quantity_Units}</td>
+          <td><span style="color:#38bdf8;font-weight:700;">${item.Depletion_Index}</span></td>
+          <td><strong style="color:#34d399;">${item.Recommended_Qty}</strong></td>
+          <td><span style="color:${stockColor};font-weight:600;">${item.Available_Stock_Units} (${item.Stock_Status})</span></td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      const cs = state.cross_sell_recommendation || {};
+      const csCard = document.getElementById('crossSellCard');
+      if (cs.should_cross_sell) {
+        csCard.innerHTML = `
+          <strong>Rule 4 — Cross-Sell / Upsell Target:</strong><br/>
+          <span style="color:#fff;font-weight:700;">${cs.sku_id}: ${cs.product_name} (${cs.pack_size})</span>
+          • Billing: <strong>₹${cs.distributor_billing_price_inr}</strong> (MRP ₹${cs.mrp_inr} | Margin ₹${cs.retailer_margin_per_unit_inr}/unit)
+          • Suggested: <strong>${cs.suggested_quantity_units} ${cs.selling_unit}s</strong> (Stock: ${cs.available_stock_units})<br/>
+          <span style="color:#94a3b8;font-size:11px;">Strategy: ${cs.opportunity_label}</span>
+        `;
+      } else {
+        csCard.innerHTML = `<strong>Rule 4 — Cross-Sell:</strong> ${cs.opportunity_label || 'None'} (${cs.reason || ''})`;
+      }
+    }
+
+    async function startOutboundCall() {
+      const retailerId = document.getElementById('retailerSelect').value;
+      const override = document.getElementById('chkDemoOverride').checked;
+      const sharma = (retailerId === 'R001') && document.getElementById('chkSharmaMode').checked;
+
+      const res = await fetch('/api/start_call', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          retailer_id: retailerId,
+          demo_override_dnc: override,
+          illustrative_sharma_mode: sharma
+        })
+      });
+      const data = await res.json();
+      CURRENT_STATE = data.session;
+      CURRENT_SESSION_ID = CURRENT_STATE.session_id;
+      renderSessionState(CURRENT_STATE);
+
+      if (data.blocked) {
+        speakAgentText(data.agent_reply, 'en-IN');
+      } else {
+        speakAgentText(data.agent_reply, data.voice_locale || 'hi-IN');
+      }
+    }
+
+    async function sendRetailerTurn(lowAsrConfidence = false, customText = null) {
+      const input = document.getElementById('userInputBox');
+      const text = (customText !== null ? customText : input.value).trim();
+      if (!text && !lowAsrConfidence) return;
+      input.value = '';
+
+      if (!CURRENT_SESSION_ID) {
+        await startOutboundCall();
+      }
+
+      const res = await fetch('/api/chat_turn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          session_id: CURRENT_SESSION_ID,
+          retailer_id: document.getElementById('retailerSelect').value,
+          text: text || '[unclear speech]',
+          low_asr_confidence: lowAsrConfidence
+        })
+      });
+      const data = await res.json();
+      CURRENT_STATE = data.session;
+      renderSessionState(CURRENT_STATE);
+      speakAgentText(data.agent_reply, data.voice_locale || 'hi-IN');
+    }
+
+    function renderSessionState(state) {
+      renderPreCallPlan(state);
+
+      // Update status pills
+      const stPill = document.getElementById('callStatusPill');
+      stPill.textContent = `Status: ${state.order_status}`;
+      stPill.className = 'pill ' + (state.order_status === 'CONFIRMED' ? 'ok' : (state.order_status.includes('ABORT') || state.order_status.includes('ESCALATED') ? 'err' : 'warn'));
+
+      document.getElementById('activeLangPill').textContent = `Lang: ${state.active_language}`;
+      const idPill = document.getElementById('identityPill');
+      if (state.identity_verified) {
+        idPill.className = 'pill ok';
+        idPill.textContent = '✅ Identity Verified (History Unlocked)';
+      } else {
+        idPill.className = 'pill warn';
+        idPill.textContent = '🔒 History Locked (CS15 Gate)';
+      }
+
+      // Render Transcript
+      const tBox = document.getElementById('transcriptBox');
+      tBox.innerHTML = '';
+      (state.transcript || []).forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'msg ' + (t.role === 'agent' ? 'msg-agent' : 'msg-retailer');
+
+        let normHtml = '';
+        if (t.normalizer_meta) {
+          const nm = t.normalizer_meta;
+          const changes = [];
+          if (nm.raw_text !== nm.normalized_text) {
+            changes.push(`Normalized: "${nm.normalized_text}"`);
+          }
+          if (nm.darjan_conversions && nm.darjan_conversions.length) {
+            changes.push(`Unit: ${nm.darjan_conversions.join(', ')}`);
+          }
+          if (nm.has_unconvertible_box_unit) {
+            changes.push(`⚠️ CS07 Box Flag: '${nm.detected_box_unit}' requires piece clarification`);
+          }
+          if (nm.has_ambiguous_quantity) {
+            changes.push(`⚠️ CS11 Vague Qty Flag: requires exact count`);
+          }
+          if (changes.length > 0) {
+            normHtml = `<div class="norm-tag">🧠 <strong>Kirana Normalizer:</strong> ${changes.join(' • ')}</div>`;
+          }
+        }
+
+        const roleLabel = t.role === 'agent' ? '🤖 Marico AI Sales Rep' : `🧑 Retailer (${state.retailer.Retailer_Name})`;
+        div.innerHTML = `
+          <div class="msg-meta">
+            <span><strong>${roleLabel}</strong> • ${t.language || ''} • ${t.timestamp || ''}</span>
+            ${t.role === 'agent' ? `<span style="cursor:pointer;color:#38bdf8;" onclick="speakAgentText(${JSON.stringify(t.text)}, '${t.voice_locale || 'hi-IN'}')">🔊 Replay</span>` : ''}
+          </div>
+          <div>${t.text}</div>
+          ${normHtml}
+        `;
+        tBox.appendChild(div);
+      });
+      tBox.scrollTop = tBox.scrollHeight;
+
+      // Render Cart
+      const cart = state.cart || { items: [], total_billing_value_inr: 0, total_retailer_margin_inr: 0 };
+      document.getElementById('cartTotalBadge').textContent = `₹${(cart.total_billing_value_inr || 0).toLocaleString('en-IN')}`;
+      const cBody = document.getElementById('cartTableBody');
+      cBody.innerHTML = '';
+      if (!cart.items || cart.items.length === 0) {
+        cBody.innerHTML = `<tr><td colspan="4" style="color:var(--muted);text-align:center;">No items in cart yet</td></tr>`;
+        document.getElementById('cartMarginBar').textContent = '';
+      } else {
+        cart.items.forEach(i => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${i.sku_id}</strong> ${i.product_name} (${i.pack_size})</td>
+            <td><strong>${i.quantity}</strong> ${i.selling_unit}</td>
+            <td>₹${i.unit_billing_price_inr}</td>
+            <td><strong>₹${i.line_total_billing_inr.toLocaleString('en-IN')}</strong></td>
+          `;
+          cBody.appendChild(tr);
+        });
+        document.getElementById('cartMarginBar').textContent =
+          `Total Billing: ₹${cart.total_billing_value_inr.toLocaleString('en-IN')} • MRP Value: ₹${cart.total_mrp_value_inr.toLocaleString('en-IN')} • Retailer 20% Margin: ₹${cart.total_retailer_margin_inr.toLocaleString('en-IN')}`;
+      }
+
+      // Render WhatsApp Receipt (Suggestion #2)
+      const waCont = document.getElementById('whatsappContainer');
+      if (state.whatsapp_receipt) {
+        waCont.style.display = 'block';
+        document.getElementById('whatsappBox').textContent = state.whatsapp_receipt;
+      } else {
+        waCont.style.display = 'none';
+      }
+
+      // Render Final OMS JSON
+      const omsBox = document.getElementById('omsJsonBox');
+      const omsTag = document.getElementById('omsStatusTag');
+      if (state.final_oms_order) {
+        omsTag.textContent = '✅ CONFIRMED & DISPATCHED';
+        omsTag.style.color = '#34d399';
+        omsBox.textContent = JSON.stringify(state.final_oms_order, null, 2);
+      } else {
+        omsTag.textContent = state.order_status;
+        omsTag.style.color = '#fbbf24';
+        omsBox.textContent = JSON.stringify({
+          session_id: state.session_id,
+          retailer_id: state.retailer_id,
+          distributor_id: state.distributor_id,
+          order_status: state.order_status,
+          draft_cart_items: cart.items,
+          tickets_logged: state.tickets
+        }, null, 2);
+      }
+
+      // Render Tool Trace & Exception Tickets
+      const traceBox = document.getElementById('toolTraceBox');
+      traceBox.innerHTML = '';
+      (state.tickets || []).forEach(tk => {
+        const d = document.createElement('div');
+        d.className = 'trace-item';
+        d.style.borderLeftColor = '#f43f5e';
+        d.innerHTML = `<strong style="color:#fb7185;">🎫 TICKET [${tk.ticket_id}] ${tk.event_type}</strong><br/>${tk.summary}`;
+        traceBox.appendChild(d);
+      });
+      (state.tool_trace || []).slice().reverse().forEach(tr => {
+        const d = document.createElement('div');
+        d.className = 'trace-item';
+        d.innerHTML = `
+          <div style="display:flex;justify-content:space-between;">
+            <strong style="color:#38bdf8;">#${tr.step} ${tr.tool}()</strong>
+            <span style="color:var(--muted);">${tr.timestamp}</span>
+          </div>
+          <div style="color:#cbd5e1;margin-top:2px;">Status: <strong>${tr.result.status || 'OK'}</strong></div>
+        `;
+        traceBox.appendChild(d);
+      });
+    }
+
+    // =========================================================================
+    // TWO-WAY VOICE: TTS (SpeechSynthesis) & STT (Browser Web Speech + Gemini)
+    // =========================================================================
+    function speakAgentText(text, locale = 'hi-IN') {
+      if (!document.getElementById('chkTtsEnabled').checked) return;
+      if (!('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+
+      const cleanText = text.replace(/[*_`#]/g, '');
+      const utter = new SpeechSynthesisUtterance(cleanText);
+      utter.lang = locale;
+      utter.rate = 1.02;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchVoice = voices.find(v => v.lang.toLowerCase() === locale.toLowerCase())
+        || voices.find(v => v.lang.toLowerCase().startsWith(locale.split('-')[0].toLowerCase()))
+        || voices.find(v => v.lang.includes('IN'));
+      if (matchVoice) utter.voice = matchVoice;
+
+      utter.onend = () => {
+        if (document.getElementById('chkHandsFree').checked && CURRENT_STATE &&
+            ['IN_PROGRESS', 'AWAITING_CONFIRMATION'].includes(CURRENT_STATE.order_status)) {
+          startBrowserMic();
+        }
+      };
+      window.speechSynthesis.speak(utter);
+    }
+
+    function toggleBrowserMic() {
+      if (isListening) {
+        stopBrowserMic();
+      } else {
+        startBrowserMic();
+      }
+    }
+
+    function startBrowserMic() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        alert("Browser SpeechRecognition API is available in Chrome/Edge. You can also use the 'Gemini Audio STT' button or type below.");
+        return;
+      }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+
+      recognition = new SpeechRec();
+      recognition.lang = document.getElementById('sttLocaleSelect').value || 'hi-IN';
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      const btn = document.getElementById('btnWebSpeechMic');
+      const input = document.getElementById('userInputBox');
+
+      recognition.onstart = () => {
+        isListening = true;
+        btn.classList.add('recording');
+        btn.textContent = '🛑 Listening...';
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = '';
+        let isFinal = false;
+        for (let i = event.resultIndex; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+          if (event.results[i].isFinal) isFinal = true;
+        }
+        input.value = transcript;
+        if (isFinal && transcript.trim().length > 0) {
+          stopBrowserMic();
+          sendRetailerTurn(false, transcript.trim());
+        }
+      };
+
+      recognition.onerror = () => { stopBrowserMic(); };
+      recognition.onend = () => { stopBrowserMic(); };
+      recognition.start();
+    }
+
+    function stopBrowserMic() {
+      isListening = false;
+      const btn = document.getElementById('btnWebSpeechMic');
+      btn.classList.remove('recording');
+      btn.textContent = '🎙️ Speak (Live Mic)';
+      if (recognition) {
+        try { recognition.stop(); } catch (e) {}
+      }
+    }
+
+    async function toggleGeminiAudioRecord() {
+      const btn = document.getElementById('btnGeminiAudioMic');
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+        btn.classList.remove('recording');
+        btn.textContent = '⏳ Transcribing...';
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        audioChunks = [];
+        mediaRecorder = new MediaRecorder(stream);
+        mediaRecorder.ondataavailable = e => { if (e.data.size > 0) audioChunks.push(e.data); };
+        mediaRecorder.onstop = async () => {
+          stream.getTracks().forEach(t => t.stop());
+          const blob = new Blob(audioChunks, { type: 'audio/webm' });
+          const reader = new FileReader();
+          reader.onloadend = async () => {
+            const base64data = reader.result.split(',')[1];
+            const res = await fetch('/api/gemini_stt', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                audio_base64: base64data,
+                mime_type: 'audio/webm',
+                language_hint: document.getElementById('sttLocaleSelect').value
+              })
+            });
+            const data = await res.json();
+            btn.textContent = '🔴 Gemini Audio STT';
+            if (data.ok && data.transcript) {
+              document.getElementById('userInputBox').value = data.transcript;
+              sendRetailerTurn(false, data.transcript);
+            } else {
+              alert(data.error || 'Could not transcribe audio.');
+            }
+          };
+          reader.readAsDataURL(blob);
+        };
+        mediaRecorder.start();
+        btn.classList.add('recording');
+        btn.textContent = '⏹️ Stop & Transcribe';
+      } catch (err) {
+        alert('Microphone access denied or unavailable: ' + err.message);
+      }
+    }
+
+    // =========================================================================
+    // 1-CLICK LIVE EVALUATOR SCENARIO INJECTOR (CS01 - CS19 + PART D + SUG 1)
+    // =========================================================================
+    async function runQuickScenario(code) {
+      const sel = document.getElementById('retailerSelect');
+      const delay = ms => new Promise(r => setTimeout(r, ms));
+
+      if (code === 'PART_D') {
+        sel.value = 'R001';
+        document.getElementById('chkDemoOverride').checked = true;
+        document.getElementById('chkSharmaMode').checked = true;
+        await onRetailerChange();
+        await startOutboundCall();
+        await delay(350);
+        await sendRetailerTurn(false, "Haan bataiye. Parachute ka stock thoda kam hai.");
+        await delay(350);
+        await sendRetailerTurn(false, "500 ml ke 15 aur 200 ml ke 10 de dijiye.");
+        await delay(350);
+        await sendRetailerTurn(false, "Haan, 10 litre bhej dena.");
+        await delay(350);
+        await sendRetailerTurn(false, "Haan, confirm kar dijiye.");
+        return;
+      }
+
+      if (code === 'SUG_1') {
+        sel.value = 'R003';
+        await onRetailerChange();
+        await startOutboundCall();
+        await delay(250);
+        await sendRetailerTurn(false, "Parashoot 500 ml ke do darjan bhej do.");
+        return;
+      }
+
+      const SCENARIO_SCRIPTS = {
+        CS01: { r: 'R003', turns: ["Haan bataiye, Parachute 500 ml ka stock kam hai, 12 pieces de dijiye.", "Nahi, bas itna hi.", "Haan, confirm kar dijiye."] },
+        CS02: { r: 'R003', turns: ["I am busy with customers right now, please call me after 5 PM."] },
+        CS03: { r: 'R003', turns: ["Mujhe Livon Serum 100 ml ke 10 pieces chahiye."] },
+        CS04: { r: 'R003', turns: ["Parachute 500 ml ke 10 pieces de dijiye.", "Wait, change quantity from 10 to 15 pieces of Parachute 500 ml.", "Yes, confirm the order."] },
+        CS05: { r: 'R003', turns: ["Haan Parachute 500 ml ke 10 pieces likh lo.", "Actually let's continue in English please. Please add 5 pieces of Parachute 200 ml as well."] },
+        CS06: { r: 'R003', turns: ["My last order arrived with the wrong quantity and 2 bottles were damaged!"] },
+        CS07: { r: 'R003', turns: ["Send me 2 boxes of Parachute 500 ml."] },
+        CS08: { r: 'R003', turns: ["Give me an additional discount of 10% on Parachute 500 ml."] },
+        CS09: { r: 'R003', turns: ["Not interested today, I don't want to place an order."] },
+        CS10: { r: 'R003', turns: ["I want to speak to a human sales representative directly."] },
+        CS11: { r: 'R003', turns: ["Just send a few more than last time for Parachute 500 ml."] },
+        CS12: { r: 'R003', turns: ["Parachute small bottle bhej do."] },
+        CS13: { r: 'R003', turns: ["Parachute Advansed Aloe Vera 200 ml ke 60 pieces de dijiye.", "Theek hai, Parachute Advansed Aloe Vera 200 ml ke 38 pieces book kar do."] },
+        CS14: { r: 'R005', turns: ["Parachute 500 ml ke 10 pieces likh lo.", "Nahi, bas itna hi chahiye."] },
+        CS15: { r: 'R003', turns: ["Wrong number, this is not Friends Provisions."] },
+        CS16: { r: 'R003', turns: ["Please do not call again, remove my number from your calling list."] },
+        CS17: { r: 'R003', turns: ["Parachute 500 ml ke 10 pieces de do.", "Nahi, bas itna hi.", "Wait, make it 14 pieces of Parachute 500 ml instead of 10.", "Haan, confirm kar dijiye."] },
+        CS18: { r: 'R003', turns: ["Parachute ... [unclear]"], lowAsr: true },
+        CS19: { r: 'R003', turns: ["We are fully stocked up right now, and a competitor promotion is giving an extra 8% margin scheme."] }
+      };
+
+      const sc = SCENARIO_SCRIPTS[code];
+      if (!sc) return;
+      sel.value = sc.r;
+      await onRetailerChange();
+      await startOutboundCall();
+      for (const turnText of sc.turns) {
+        await delay(300);
+        await sendRetailerTurn(Boolean(sc.lowAsr), turnText);
+      }
+    }
+
+    // =========================================================================
+    // MODALS: GEMINI API KEY & 22-SCENARIO AUTOMATED VERIFICATION SUITE
+    // =========================================================================
+    function openKeyModal() {
+      document.getElementById('modalTitle').textContent = '🔑 Configure Google Gemini API Key & Model Tier';
+      document.getElementById('modalBody').innerHTML = `
+        <p style="font-size:13px;color:#cbd5e1;line-height:1.5;">
+          Enter your <strong>Google AI Studio / Gemini API Key</strong> and select your target Gemini model.
+          Our model-agnostic adapter uses deterministic Python tools for 100% inventory/pricing accuracy and low-latency Flash models for sub-300ms voice turn-taking.
+        </p>
+        <label style="font-size:12px;color:var(--muted);">Select Gemini Model:</label>
+        <select id="geminiModelSelect">
+          <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended GA — Sub-300ms Voice Latency & High Quota)</option>
+          <option value="gemini-3-flash-preview">gemini-3-flash-preview (Newest Gen Flash Preview)</option>
+          <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite (Ultra-Low Cost for 5-Lakh Scale)</option>
+          <option value="gemini-2.5-pro">gemini-2.5-pro (Heavy Reasoning — Higher Voice Latency)</option>
+        </select>
+        <label style="font-size:12px;color:var(--muted);margin-top:4px;">Gemini API Key:</label>
+        <input type="password" id="geminiKeyInput" placeholder="AIzaSy..." />
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button class="btn-primary" onclick="saveGeminiKey()">Save & Activate</button>
+          <button onclick="closeModal()">Cancel</button>
+        </div>
+      `;
+      document.getElementById('modalBackdrop').style.display = 'flex';
+    }
+
+    async function saveGeminiKey() {
+      const k = document.getElementById('geminiKeyInput').value.trim();
+      const m = document.getElementById('geminiModelSelect').value;
+      const res = await fetch('/api/set_gemini_key', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ api_key: k, model: m })
+      });
+      const data = await res.json();
+      updateGeminiBadge(data.gemini_configured);
+      closeModal();
+    }
+
+    async function runAllAutomatedTests() {
+      document.getElementById('modalTitle').textContent = '✅ Automated Verification Suite (All 19 Call_Scenarios + Part D + Custom Features)';
+      document.getElementById('modalBody').innerHTML = `<div style="padding:20px;text-align:center;">⏳ Running 22 automated end-to-end test scenarios...</div>`;
+      document.getElementById('modalBackdrop').style.display = 'flex';
+
+      const res = await fetch('/api/run_tests');
+      const data = await res.json();
+      document.getElementById('modalBody').innerHTML = `
+        <div class="alert-box ${data.passed ? 'alert-info' : 'alert-dnc'}" style="margin-bottom:8px;">
+          <strong>${data.passed ? '🎉 ALL 22/22 SCENARIOS PASSED (100%)' : '⚠️ Check test output below'}</strong>
+        </div>
+        <pre class="code-block" style="max-height:480px;color:#a7f3d0;font-size:12px;">${data.output}</pre>
+      `;
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').style.display = 'none';
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>

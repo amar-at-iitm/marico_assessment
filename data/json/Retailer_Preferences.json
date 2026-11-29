@@ -1,0 +1,1002 @@
+[
+  {
+    "Retailer_ID":"R001",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Nihar, Saffola",
+    "Purchase_Frequency_Days":28,
+    "Typical_Order_Value_INR":2798,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"Yes"
+  },
+  {
+    "Retailer_ID":"R002",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":27,
+    "Typical_Order_Value_INR":3555,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R003",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Parachute, Nihar",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":4813,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R004",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Nihar, Parachute",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":6639,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R005",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Nihar, Parachute, Saffola",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":6364,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R006",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Set Wet, Livon, Parachute, Saffola",
+    "Purchase_Frequency_Days":25,
+    "Typical_Order_Value_INR":2358,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R007",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Nihar, Set Wet",
+    "Purchase_Frequency_Days":27,
+    "Typical_Order_Value_INR":2123,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R008",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Nihar, Livon, Saffola, Parachute",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":5759,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R009",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Saffola, Set Wet, Parachute",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":8389,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R010",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Saffola, Parachute",
+    "Purchase_Frequency_Days":24,
+    "Typical_Order_Value_INR":1609,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R011",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Saffola, Nihar, Set Wet",
+    "Purchase_Frequency_Days":5,
+    "Typical_Order_Value_INR":16449,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R012",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Saffola, Parachute, Set Wet",
+    "Purchase_Frequency_Days":28,
+    "Typical_Order_Value_INR":3093,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R013",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Set Wet, Saffola, Livon",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":8616,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R014",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Parachute, Set Wet, Livon",
+    "Purchase_Frequency_Days":7,
+    "Typical_Order_Value_INR":17615,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R015",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Kannada",
+    "Preferred_Brands":"Parachute, Livon, Set Wet, Saffola",
+    "Purchase_Frequency_Days":32,
+    "Typical_Order_Value_INR":1917,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R016",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Malayalam",
+    "Preferred_Brands":"Set Wet, Saffola, Livon",
+    "Purchase_Frequency_Days":23,
+    "Typical_Order_Value_INR":2481,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R017",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Bengali",
+    "Preferred_Brands":"Parachute, Saffola, Set Wet, Livon",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":5126,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R018",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Odia",
+    "Preferred_Brands":"Saffola, Parachute, Nihar",
+    "Purchase_Frequency_Days":22,
+    "Typical_Order_Value_INR":3061,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R019",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Parachute, Livon",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":7179,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R020",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Assamese",
+    "Preferred_Brands":"Saffola, Set Wet, Parachute, Nihar",
+    "Purchase_Frequency_Days":31,
+    "Typical_Order_Value_INR":3686,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R021",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Saffola, Parachute, Livon",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":8109,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R022",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Parachute, Nihar, Saffola",
+    "Purchase_Frequency_Days":31,
+    "Typical_Order_Value_INR":1219,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R023",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Saffola",
+    "Purchase_Frequency_Days":25,
+    "Typical_Order_Value_INR":3227,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R024",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Parachute, Saffola, Nihar, Livon",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":7905,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R025",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Saffola, Set Wet, Nihar, Parachute",
+    "Purchase_Frequency_Days":25,
+    "Typical_Order_Value_INR":2960,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"Yes"
+  },
+  {
+    "Retailer_ID":"R026",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Set Wet, Saffola",
+    "Purchase_Frequency_Days":18,
+    "Typical_Order_Value_INR":5040,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R027",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Livon",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":10668,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R028",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Set Wet, Saffola, Nihar, Parachute",
+    "Purchase_Frequency_Days":16,
+    "Typical_Order_Value_INR":5053,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R029",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Nihar, Saffola, Livon",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":4673,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R030",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Nihar, Parachute",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":7568,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R031",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Parachute, Saffola, Livon, Set Wet",
+    "Purchase_Frequency_Days":9,
+    "Typical_Order_Value_INR":11199,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R032",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Livon, Parachute, Set Wet, Saffola",
+    "Purchase_Frequency_Days":9,
+    "Typical_Order_Value_INR":12969,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R033",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Set Wet, Livon, Parachute, Saffola",
+    "Purchase_Frequency_Days":4,
+    "Typical_Order_Value_INR":10058,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R034",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Saffola, Parachute",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":6174,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R035",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Kannada",
+    "Preferred_Brands":"Saffola, Nihar, Parachute",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6539,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R036",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Malayalam",
+    "Preferred_Brands":"Set Wet, Parachute, Saffola",
+    "Purchase_Frequency_Days":10,
+    "Typical_Order_Value_INR":15188,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R037",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Bengali",
+    "Preferred_Brands":"Set Wet, Parachute",
+    "Purchase_Frequency_Days":28,
+    "Typical_Order_Value_INR":2729,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R038",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Odia",
+    "Preferred_Brands":"Set Wet, Nihar, Saffola",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":13640,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R039",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Saffola, Parachute, Livon",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":8601,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R040",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Assamese",
+    "Preferred_Brands":"Livon, Set Wet, Saffola",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":7848,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R041",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Livon",
+    "Purchase_Frequency_Days":16,
+    "Typical_Order_Value_INR":8502,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R042",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Nihar, Set Wet, Parachute",
+    "Purchase_Frequency_Days":9,
+    "Typical_Order_Value_INR":9462,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R043",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Nihar, Parachute",
+    "Purchase_Frequency_Days":5,
+    "Typical_Order_Value_INR":10512,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R044",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Set Wet, Nihar",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":4197,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R045",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Parachute, Nihar, Livon, Saffola",
+    "Purchase_Frequency_Days":29,
+    "Typical_Order_Value_INR":2461,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R046",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Parachute, Nihar",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":7914,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R047",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Nihar",
+    "Purchase_Frequency_Days":18,
+    "Typical_Order_Value_INR":8617,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R048",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Parachute, Saffola",
+    "Purchase_Frequency_Days":7,
+    "Typical_Order_Value_INR":13249,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R049",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6767,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R050",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Parachute, Nihar, Set Wet",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":4842,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R051",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Nihar, Livon, Saffola, Set Wet",
+    "Purchase_Frequency_Days":27,
+    "Typical_Order_Value_INR":3018,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R052",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Set Wet, Nihar, Livon",
+    "Purchase_Frequency_Days":27,
+    "Typical_Order_Value_INR":1212,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R053",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Saffola, Parachute, Livon, Set Wet",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":3351,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R054",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":32,
+    "Typical_Order_Value_INR":3019,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R055",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Kannada",
+    "Preferred_Brands":"Nihar, Parachute, Saffola, Livon",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":10645,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R056",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Malayalam",
+    "Preferred_Brands":"Set Wet, Parachute",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":2188,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R057",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Bengali",
+    "Preferred_Brands":"Saffola, Nihar",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":8062,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R058",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Odia",
+    "Preferred_Brands":"Livon, Saffola, Nihar",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":5508,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R059",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Saffola",
+    "Purchase_Frequency_Days":23,
+    "Typical_Order_Value_INR":4438,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R060",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Assamese",
+    "Preferred_Brands":"Saffola, Livon",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":5218,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R061",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Parachute, Livon, Nihar, Saffola",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":7046,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R062",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Nihar, Set Wet",
+    "Purchase_Frequency_Days":6,
+    "Typical_Order_Value_INR":17515,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R063",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Livon, Parachute",
+    "Purchase_Frequency_Days":18,
+    "Typical_Order_Value_INR":5707,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R064",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Nihar, Set Wet, Parachute",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":6267,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R065",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Saffola, Nihar",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":8493,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R066",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Nihar, Set Wet",
+    "Purchase_Frequency_Days":16,
+    "Typical_Order_Value_INR":8378,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R067",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Set Wet, Parachute",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":4943,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R068",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Set Wet, Livon, Parachute",
+    "Purchase_Frequency_Days":25,
+    "Typical_Order_Value_INR":4167,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R069",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Saffola, Set Wet, Nihar, Parachute",
+    "Purchase_Frequency_Days":4,
+    "Typical_Order_Value_INR":10573,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R070",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Set Wet, Saffola, Livon, Nihar",
+    "Purchase_Frequency_Days":30,
+    "Typical_Order_Value_INR":2824,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R071",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Set Wet, Parachute, Saffola, Livon",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":1547,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R072",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Nihar, Saffola, Parachute, Set Wet",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":3072,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R073",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":24,
+    "Typical_Order_Value_INR":3112,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R074",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Nihar, Parachute",
+    "Purchase_Frequency_Days":7,
+    "Typical_Order_Value_INR":10922,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R075",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Kannada",
+    "Preferred_Brands":"Parachute, Saffola",
+    "Purchase_Frequency_Days":14,
+    "Typical_Order_Value_INR":5219,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R076",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Malayalam",
+    "Preferred_Brands":"Livon, Nihar, Set Wet, Parachute",
+    "Purchase_Frequency_Days":33,
+    "Typical_Order_Value_INR":1389,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R077",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Bengali",
+    "Preferred_Brands":"Nihar, Set Wet, Parachute, Saffola",
+    "Purchase_Frequency_Days":32,
+    "Typical_Order_Value_INR":3404,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R078",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Odia",
+    "Preferred_Brands":"Parachute, Saffola, Nihar, Livon",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":6263,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R079",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Set Wet, Parachute",
+    "Purchase_Frequency_Days":26,
+    "Typical_Order_Value_INR":4161,
+    "Cross_Sell_Opportunity":"Saffola Gold replenishment",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R080",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Assamese",
+    "Preferred_Brands":"Set Wet, Saffola, Livon, Parachute",
+    "Purchase_Frequency_Days":5,
+    "Typical_Order_Value_INR":13413,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R081",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Livon, Nihar",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6527,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R082",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":16,
+    "Typical_Order_Value_INR":6738,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"Yes"
+  },
+  {
+    "Retailer_ID":"R083",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Set Wet, Parachute",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":8812,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R084",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Nihar, Livon",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":5311,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R085",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Livon, Set Wet",
+    "Purchase_Frequency_Days":29,
+    "Typical_Order_Value_INR":1538,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R086",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Gujarati",
+    "Preferred_Brands":"Nihar, Livon, Parachute",
+    "Purchase_Frequency_Days":32,
+    "Typical_Order_Value_INR":3075,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R087",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Nihar, Livon, Saffola",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6374,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R088",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Parachute, Nihar, Set Wet",
+    "Purchase_Frequency_Days":25,
+    "Typical_Order_Value_INR":3856,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R089",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Marathi",
+    "Preferred_Brands":"Set Wet, Saffola",
+    "Purchase_Frequency_Days":18,
+    "Typical_Order_Value_INR":8718,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R090",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Nihar, Saffola",
+    "Purchase_Frequency_Days":22,
+    "Typical_Order_Value_INR":2913,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R091",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Set Wet, Saffola, Livon, Parachute",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":7506,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R092",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Tamil",
+    "Preferred_Brands":"Set Wet, Saffola, Nihar",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":6546,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R093",
+    "Preferred_Calling_Window":"15:00-17:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Saffola, Parachute, Livon",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6997,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R094",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Telugu",
+    "Preferred_Brands":"Livon, Parachute",
+    "Purchase_Frequency_Days":18,
+    "Typical_Order_Value_INR":6944,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R095",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Kannada",
+    "Preferred_Brands":"Livon, Parachute, Set Wet",
+    "Purchase_Frequency_Days":17,
+    "Typical_Order_Value_INR":6118,
+    "Cross_Sell_Opportunity":"No clear opportunity",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R096",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Malayalam",
+    "Preferred_Brands":"Set Wet, Parachute",
+    "Purchase_Frequency_Days":13,
+    "Typical_Order_Value_INR":6352,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R097",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Bengali",
+    "Preferred_Brands":"Nihar, Livon",
+    "Purchase_Frequency_Days":12,
+    "Typical_Order_Value_INR":8099,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R098",
+    "Preferred_Calling_Window":"10:00-12:00",
+    "Preferred_Language":"Odia",
+    "Preferred_Brands":"Saffola, Parachute, Set Wet",
+    "Purchase_Frequency_Days":15,
+    "Typical_Order_Value_INR":5595,
+    "Cross_Sell_Opportunity":"Livon \/ Set Wet personal care cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R099",
+    "Preferred_Calling_Window":"12:00-14:00",
+    "Preferred_Language":"Hindi",
+    "Preferred_Brands":"Saffola, Set Wet, Livon, Nihar",
+    "Purchase_Frequency_Days":28,
+    "Typical_Order_Value_INR":3229,
+    "Cross_Sell_Opportunity":"Saffola Oats cross-sell",
+    "Do_Not_Call_Flag":"No"
+  },
+  {
+    "Retailer_ID":"R100",
+    "Preferred_Calling_Window":"17:00-19:00",
+    "Preferred_Language":"Assamese",
+    "Preferred_Brands":"Set Wet, Saffola, Parachute, Livon",
+    "Purchase_Frequency_Days":11,
+    "Typical_Order_Value_INR":5774,
+    "Cross_Sell_Opportunity":"Parachute 200 ml to 500 ml trade-up",
+    "Do_Not_Call_Flag":"No"
+  }
+]
