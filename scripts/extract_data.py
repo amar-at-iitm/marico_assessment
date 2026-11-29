@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 import importlib.metadata
 import pandas as pd
 
-EXCEL_PATH = "Marico_Synthetic_Data_Final_Excel_Data.xlsx"
+EXCEL_PATH = os.path.join("data", "Marico_Synthetic_Data_Final_Excel_Data.xlsx")
 DATA_DIR = "data"
 CSV_DIR = os.path.join(DATA_DIR, "csv")
 JSON_DIR = os.path.join(DATA_DIR, "json")
