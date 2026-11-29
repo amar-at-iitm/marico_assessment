@@ -334,6 +334,17 @@ class MaricoTelecallingAgent:
                 f"({session.retailer['Retailer_Name']}) has Do_Not_Call_Flag = 'Yes' in Retailer_Preferences. "
                 "Enable 'Demo Override' to place a manual test call."
             )
+            session.order_status = "DNC_BLOCKED"
+            session.transcript.append(
+                {
+                    "turn": 1,
+                    "role": "agent",
+                    "text": msg,
+                    "language": session.active_language,
+                    "voice_locale": "en-IN",
+                    "timestamp": datetime.now().strftime("%H:%M:%S"),
+                }
+            )
             return {
                 "blocked": True,
                 "agent_reply": msg,

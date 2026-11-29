@@ -4,6 +4,7 @@ Marico AI-Powered General Trade Telecalling Agent — Web Server & REST API.
 Designed for 100% platform independence:
 - Runs directly with `python app.py`
 - Runs inside Docker via `docker compose up --build`
+- Kubernetes / Cloud Run ready (liveness & readiness probes: /healthz, /readyz, graceful SIGTERM)
 - Uses Python's ThreadingHTTPServer + requests/sqlite3 so it has zero fragile web framework
   version conflicts between Python 3.11 (Docker) and Python 3.14 (local mtech_env).
 """
@@ -11,7 +12,11 @@ Designed for 100% platform independence:
 import os
 import sys
 import json
+import socket
+import signal
 import subprocess
+import threading
+import time
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 from typing import Dict, Any
@@ -37,9 +42,34 @@ if os.path.exists(ENV_PATH):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
 
-# Active call sessions in memory: {session_id: CallSessionState}
+# Active call sessions in memory: {session_id: CallSessionState}.
+# Sessions live in the pod that created them, so multi-replica deployments use
+# sticky sessions or Redis. Idle sessions are evicted via SESSION_TTL_SECONDS to keep memory bounded.
 ACTIVE_SESSIONS: Dict[str, CallSessionState] = {}
+SESSION_LAST_SEEN: Dict[str, float] = {}
+SESSION_LOCK = threading.Lock()
+SESSION_TTL_SECONDS = int(os.environ.get("SESSION_TTL_SECONDS", "1800"))
+POD_NAME = os.environ.get("POD_NAME") or socket.gethostname()
 AGENT = MaricoTelecallingAgent()
+
+
+def remember_session(session: CallSessionState) -> None:
+    now = time.time()
+    with SESSION_LOCK:
+        ACTIVE_SESSIONS[session.session_id] = session
+        SESSION_LAST_SEEN[session.session_id] = now
+        expired = [sid for sid, seen in SESSION_LAST_SEEN.items() if now - seen > SESSION_TTL_SECONDS]
+        for sid in expired:
+            ACTIVE_SESSIONS.pop(sid, None)
+            SESSION_LAST_SEEN.pop(sid, None)
+
+
+def lookup_session(session_id: Any):
+    with SESSION_LOCK:
+        session = ACTIVE_SESSIONS.get(session_id)
+        if session:
+            SESSION_LAST_SEEN[session_id] = time.time()
+        return session
 
 
 def get_scenarios_and_products() -> Dict[str, Any]:
@@ -61,6 +91,7 @@ class MaricoRequestHandler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Content-Length", str(len(body)))
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("X-Served-By", POD_NAME)
         self.end_headers()
         self.wfile.write(body)
 
@@ -92,6 +123,22 @@ class MaricoRequestHandler(BaseHTTPRequestHandler):
             self._send_file(os.path.join(STATIC_DIR, "index.html"), "text/html; charset=utf-8")
             return
 
+        if path == "/healthz":
+            self._send_json({"status": "ok", "pod": POD_NAME})
+            return
+
+        if path == "/readyz":
+            try:
+                conn = get_db_connection(DEFAULT_DB_PATH)
+                conn.execute("SELECT 1 FROM Retailer_Master LIMIT 1").fetchone()
+                conn.close()
+                with SESSION_LOCK:
+                    active = len(ACTIVE_SESSIONS)
+                self._send_json({"status": "ready", "pod": POD_NAME, "active_sessions": active})
+            except Exception as exc:  # pragma: no cover - surfaced to the probe
+                self._send_json({"status": "not_ready", "error": str(exc)}, status=503)
+            return
+
         if path == "/api/bootstrap":
             retailers = get_all_retailers_summary()
             meta = get_scenarios_and_products()
@@ -106,6 +153,7 @@ class MaricoRequestHandler(BaseHTTPRequestHandler):
                     "scenarios": meta["scenarios"],
                     "products": meta["products"],
                     "gemini_configured": has_key,
+                    "gemini_model": AGENT.gemini_model,
                 }
             )
             return
@@ -181,7 +229,7 @@ class MaricoRequestHandler(BaseHTTPRequestHandler):
                 demo_override_dnc=demo_override,
                 illustrative_sharma_mode=sharma_mode,
             )
-            ACTIVE_SESSIONS[session.session_id] = session
+            remember_session(session)
             res = AGENT.start_outbound_call(session)
             self._send_json(res)
             return
@@ -190,10 +238,10 @@ class MaricoRequestHandler(BaseHTTPRequestHandler):
             session_id = payload.get("session_id")
             retailer_text = str(payload.get("text", "")).strip()
             low_asr = bool(payload.get("low_asr_confidence", False))
-            session = ACTIVE_SESSIONS.get(session_id)
+            session = lookup_session(session_id)
             if not session:
                 session = CallSessionState(retailer_id=payload.get("retailer_id", "R003"))
-                ACTIVE_SESSIONS[session.session_id] = session
+                remember_session(session)
                 AGENT.start_outbound_call(session)
             res = AGENT.process_retailer_turn(
                 session=session,
@@ -236,10 +284,17 @@ def main() -> None:
     print(f" Database: {DEFAULT_DB_PATH}")
     print(f" Gemini API Configured: {bool(AGENT.gemini_api_key)}")
     print("=" * 75)
+
+    # Graceful shutdown on SIGTERM (Kubernetes pod termination) and Ctrl+C
+    def _shutdown(signum, _frame):
+        print(f"\nReceived signal {signum}, shutting down server...")
+        threading.Thread(target=server.shutdown, daemon=True).start()
+
+    signal.signal(signal.SIGTERM, _shutdown)
+    signal.signal(signal.SIGINT, _shutdown)
     try:
         server.serve_forever()
-    except KeyboardInterrupt:
-        print("\nShutting down server...")
+    finally:
         server.server_close()
 
 

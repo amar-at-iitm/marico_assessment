@@ -180,8 +180,7 @@ Run `python scripts/test_all_scenarios.py` (or open the **Test suite** tab in th
 ├── scripts/
 │   ├── extract_data.py                              # Pure-Python Excel to CSV/JSON/SQLite extractor
 │   ├── profile_data.py                              # Dataset anomaly & stock conflict profiler
-│   ├── test_all_scenarios.py                        # Automated 22-scenario verification suite
-│   └── generate_submission_decks.py                 # Generates the 5-slide & 3-slide PPTX decks
+│   └── test_all_scenarios.py                        # Automated 22-scenario verification suite
 └── docs/
     ├── Marico_Solution_Presentation_5Slides.pptx    # Official 5-Slide Solution Presentation
     └── Marico_Scalability_Approach_3Slides.pptx     # Official 3-Slide 5-Lakh Scalability Deck
